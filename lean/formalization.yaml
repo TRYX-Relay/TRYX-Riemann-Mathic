@@ -1,0 +1,75 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Euler-Zeno in Prime Relatives: Prime Crease formalization",
+    "description": "Formalizes conditional prime-record midpoint closure, the Euler product and von Mangoldt logarithmic-derivative identities in their stated domains, zeta-zero recovery through logarithmic-derivative poles away from 1, local residue form, and exact critical-line coordinate readout. The two-coordinate encoding preserves the real offset; one-coordinate coverage is equivalent to critical-line placement, which is not proved here.",
+    "authors": [
+      "Virgil Lee Gattenby"
+    ],
+    "responsible_maintainers": [
+      "Virgil Lee Gattenby"
+    ],
+    "license": "CC-BY-NC-4.0"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "cs.LO"
+    ],
+    "msc2020": [
+      "11M26",
+      "68V15"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Euler-Zeno in Prime Relatives with Prime Crease — publication successor, 7 November 2026",
+      "authors": [
+        "Virgil Lee Gattenby"
+      ],
+      "type": "paper",
+      "location": "https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/c5fc93b4aa6913da0982d6ff2f637b434a1fb383/paper/PAPER.pdf",
+      "relationship": "formalizes",
+      "note": "Partial formalization: the compared declarations have the precise scope and hypotheses recorded in lean/PrimeCrease.lean. The entire paper is not certified by this submission."
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/c5fc93b4aa6913da0982d6ff2f637b434a1fb383/lean/PrimeCrease.lean",
+      "relationship": "builds-on",
+      "note": "Existing consolidated proof development and prepared Comparator pair. Submission preparation adds metadata and current reproduction documentation; no new mathematical result is claimed."
+    }
+  ],
+  "status": {
+    "scope": "The 35 declarations named in lean/comparator.json. Model incidence, matching and shared-frame conditions remain hypotheses. Prime-spectrum and von Mangoldt series equalities require real part greater than 1. Pole equivalence excludes s=1; the local residue statement assumes a finite analytic order. The signed two-coordinate representation preserves the real offset. Universal Riemann-hypothesis placement, written Theorems 4–6 beyond their formalized scope, and numerical contour certification are not established by these Lean declarations.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "ChatGPT; exact historical model versions not established from the retained record"
+        ],
+        "framework": "TRYX/ENIAD and Lean/Mathlib",
+        "tool_setup": "AI-assisted development and submission preparation; Lean, Comparator and independent kernel checking.",
+        "prompting_notes": "Historical prompting details and costs are not fully recorded."
+      }
+    ],
+    "notes": "Virgil Lee Gattenby is the research author and maintainer. This preparation inspected the committed statements and proofs and the recorded successful GitHub workflow. It does not claim independent human mathematical review. Exact division of historical human and AI proof-writing is not established by the retained receipts."
+  },
+  "review": {
+    "status": "mechanically checked; no independent human review claimed",
+    "reviewers": [],
+    "notes": "Recorded workflow https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/actions/runs/45318002802 completed successfully at the base commit. It is the repository-specific Lean/Comparator/NanoDa workflow, not the current complete Palomar preflight. Fresh Palomar preflight remains required after preparation."
+  },
+  "fidelity": {
+    "divergences": "The selected formal results do not prove universal critical-line placement. Supporting conditional coordinate identities and existing Mathlib theorems are distinguished from novel research claims. Numerical contour evidence is outside this Comparator submission."
+  }
+}

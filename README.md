@@ -30,6 +30,12 @@ This dated publication successor preserves the original locked paper under [line
 
 Canonical repository: [TRYX-Relay/TRYX-Riemann-Mathic](https://github.com/TRYX-Relay/TRYX-Riemann-Mathic). Use [CITATION.cff](CITATION.cff), [repair status](REPAIR_STATUS.json), [file hashes](FILE_HASHES.json) and the [publication receipt](PUBLICATION_RECEIPT.json). Historical private-repository URLs are provenance; the selected reading copies are [included](references/README.md).
 
+## Palomar submission snapshot — 7 December 2026
+
+The selected project is `lean/`, with `TryxChallenge.lean` as the statement module and `PrimeCrease.lean` as the proof module. `lean/comparator.json` selects 35 declarations. Both Lean files use the module system. The pinned toolchain is Lean 4.35.0-rc2; the committed manifest fixes dependencies. `LEAN_VERIFICATION_CURRENT.md` records the historical November 6 environment, not this submission environment. The prepared base commit passed the [November 24 repository verification](https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/actions/runs/45318002802), including Comparator and NanoDa. The full current Palomar workflow runs separately for this snapshot.
+
+Structured source, automation, scope and review information is in [formalization.yaml](lean/formalization.yaml). The submission concerns the precise selected statements, not an assertion that the entire paper or the Riemann Hypothesis has been proved. Run `cd lean && lake build PrimeCrease` for the ordinary build; the pinned Palomar workflow supplies the full mechanical preflight.
+
 ## License
 
-The [existing CC BY-NC 4.0 content license](LICENSE.md) accompanies the author-owned paper and MATHIC expressive content. Code, Lean proof source and third-party material retain the license notice's exclusions and any applicable existing licenses. This publication creates no broader software license.
+The complete CC BY-NC 4.0 text is in [LICENSE.md](LICENSE.md). [Scope and attribution](RIGHTS_AND_ATTRIBUTION.md) preserves the existing content license and exclusions and records the author-approved extension to the two Riemann Lean files, Comparator configuration, and submission metadata/documentation. Third-party dependencies retain their own licenses.
