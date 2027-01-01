@@ -6,7 +6,7 @@
 
 From the repository root, run `python3 -I lean/check.py` to compare copies, build both Lean modules and run the interval verifier.
 
-**[Read the 31-page manuscript](revisions/2026-12-31-v9/EZPR_V9.pdf)** · [Master MATHIC V9 candidate](revisions/2026-12-31-v9/Prime_Crease_MATHIC_V9.md) · [Source and reproduction guide](revisions/2026-12-31-v9/README.md) · [Earlier editions](#earlier-editions)
+**[Read the 32-page manuscript](revisions/2026-12-31-v9/EZPR_V9.pdf)** · [Master MATHIC V9 candidate](revisions/2026-12-31-v9/Prime_Crease_MATHIC_V9.md) · [Source and reproduction guide](revisions/2026-12-31-v9/README.md) · [Earlier editions](#earlier-editions)
 
 ## What can two endpoint readings tell us?
 

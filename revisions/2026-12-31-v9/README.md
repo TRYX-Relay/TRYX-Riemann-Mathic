@@ -6,7 +6,7 @@ Virgil Lee Gattenby · 31 December 2026
 
 [Complete Lean package](../../lean/README.md) · [RE6B](../../lean/tools/re6b/index.html) · [Zeta sniffer](../../lean/tools/zeta-sniffer/index.html) · [Cite V9](CITATION.cff)
 
-The original paper's sections A–Q, eight figures and dated references are retained. The abstract and cross-references point to four new questions in Section P.
+The 32-page revision gives the contents and version history separate pages (2 and 32). The original paper’s sections A–Q, eight figures and dated references are retained. The abstract and cross-references point to four new questions in Section P.
 
 | Page | Question | Result |
 |---|---|---|

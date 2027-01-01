@@ -2,7 +2,7 @@
 
 Virgil Lee Gattenby · 31 December 2026 · V9 review revision
 
-[Read the 31-page manuscript](EZPR_V9.pdf) · [Master MATHIC candidate](Prime_Crease_MATHIC_V9.md) · [Verification record](VERIFICATION.md)
+[Read the 32-page manuscript](EZPR_V9.pdf) · [Master MATHIC candidate](Prime_Crease_MATHIC_V9.md) · [Verification record](VERIFICATION.md)
 
 ## Run the checks
 

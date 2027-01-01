@@ -44,15 +44,25 @@ I draw a line. I identify its ends and compare a point's position from each side
 
 \textbf{New results.} \hyperref[v9match]{Section P, Q19--Q22} gives the proofs, two limits on extension and the \hyperref[v9cert]{interval calculation}. Historical \hyperref[def_315]{Lean} results and the bounded contour certificate retain their original scope.
 
+\vspace{7pt}
+{\renewcommand{\arraystretch}{1.34}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}
+\toprule\textbf{V9 results} & \textbf{Question} & \textbf{Page}\\\midrule
+\hyperref[v9match]{P1. Matching} & Why must the readings agree at a zero in the band? & \pageref{v9match}\\
+\hyperref[v9sets]{P2. Recovery} & Which bases reproduce the derivative contrast? & \pageref{v9sets}\\
+\hyperref[v9zero]{P3. Exclusion} & Can a rival selection share the same zero? & \pageref{v9zero}\\
+\hyperref[v9limits]{Limits} & How far can these bounds extend? & \pageref{v9limits}\\
+\hyperref[v9cert]{Reproduction} & How are the interval bounds checked? & \pageref{v9cert}\\
+\bottomrule\end{tabular*}\par}
 \vfill
 {\color{pine}\hrule}\vspace{4pt}
 {\small\color{pine}\sffamily
-\noindent \hyperref[history]{\textbf{History $\rightarrow$ p. 2}}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/main/revisions/2026-12-31-v9/EZPR_V9.pdf}{V9 PDF}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/tree/main/lean}{Lean package}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/tree/main/lean/tools/re6b}{RE6B}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/tree/main/lean/tools/zeta-sniffer}{Zeta sniffer}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/tree/main/revisions/2026-12-31-v9}{V9 source}\par
+\noindent \hyperref[history]{\textbf{History $\rightarrow$ p. \pageref*{history}}}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/main/revisions/2026-12-31-v9/EZPR_V9.pdf}{V9 PDF}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/tree/main/lean}{Lean package}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/tree/main/lean/tools/re6b}{RE6B}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/tree/main/lean/tools/zeta-sniffer}{Zeta sniffer}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/tree/main/revisions/2026-12-31-v9}{V9 source}\par
 \vspace{1pt}
 \noindent \makebox[145pt][l]{\href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/lineage/paper-2026-11-06/PAPER.pdf}{\textbf{6 Nov 2026} / Paper V3}}\hfill \makebox[25pt][l]{\textbf{V5}}\hfill \makebox[\dimexpr\linewidth-170pt\relax][s]{\href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/references/historical/05_LocalClosure.lean.txt}{LocalClosure}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/references/historical/06_PrimeCrease.lean.txt}{PrimeCrease}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/references/historical/04_LEAN_VERIFICATION.md}{Verification}}\par
 \noindent \makebox[145pt][l]{\href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/paper/PAPER.pdf}{\textbf{7 Nov 2026} / Public V2}}\hfill \makebox[25pt][l]{\textbf{V8}}\hfill \makebox[\dimexpr\linewidth-170pt\relax][s]{\href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/lean/PrimeCrease.lean}{PrimeCrease}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/LEAN_VERIFICATION_CURRENT.md}{Verification}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/verification/lean-compile.log}{Lean log}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/verification/lake-build.log}{Build log}}\par
 \footnotesize V5 links open archived source text. The 7 November paper uses the 6 November V8 verification.\par}
-\clearpage{\fontsize{10.5}{11.5}\selectfont\setlength{\parskip}{0.5pt}\subsection{Contents}\label{contents}
+\clearpage{\fontsize{12}{15.5}\selectfont\setlength{\parskip}{2pt}\subsection{Contents}\label{contents}
 
 \hyperref[abstract]{Abstract}\dotfill\pageref{abstract}\par
 
@@ -107,7 +117,11 @@ I draw a line. I identify its ends and compare a point's position from each side
 \hyperref[p.-cross-examination-and-disproof-tests]{P. Cross-examination and disproof tests}\dotfill\pageref{p.-cross-examination-and-disproof-tests}\par
 
 \begingroup\leftskip=16pt
-\hyperref[p.1-proof-cross-examination]{p.1 Proof cross-examination}\dotfill\pageref{p.1-proof-cross-examination}\par\hyperref[v9match]{Q19--Q22. Bounded matching and generator recovery}\dotfill\pageref{v9match}\par
+\hyperref[p.1-proof-cross-examination]{p.1 Proof cross-examination}\dotfill\pageref{p.1-proof-cross-examination}\par\hyperref[v9match]{Q19. Matching at the original address}\dotfill\pageref{v9match}\par
+\hyperref[v9sets]{Q20. Recovery of the contributing bases}\dotfill\pageref{v9sets}\par
+\hyperref[v9zero]{Q21. Exclusion at the original zero}\dotfill\pageref{v9zero}\par
+\hyperref[v9limits]{Q22. Limits of the bounds}\dotfill\pageref{v9limits}\par
+\hyperref[v9cert]{Circuit MATHIC V9. Reproducing P1--P3}\dotfill\pageref{v9cert}\par
 
 \hyperref[p.2-disproof-attempts-and-outcomes]{p.2 Disproof attempts and outcomes}\dotfill\pageref{p.2-disproof-attempts-and-outcomes}\par
 \endgroup
@@ -118,29 +132,29 @@ I draw a line. I identify its ends and compare a point's position from each side
 
 \hyperref[q.-formal-verification-and-source-notes]{Q. Formal verification and source notes}\dotfill\pageref{q.-formal-verification-and-source-notes}\par
 
-\par\vfill
-\subsection{Version history}\label{history}
-{\fontsize{9.5}{11}\selectfont\setlength{\parskip}{2pt}
-The paper, MATHIC and Lean files have separate version numbers. The paper presents the argument, the MATHIC records its tests, and Lean checks selected statements under their stated hypotheses.\par
-\vspace{3pt}
-\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}p{83pt}p{280pt}r@{}}
-\rowcolor{mist}\textbf{Archive record}&\textbf{6 November 2026}&\textbf{Public links}\\
-\textbf{Paper V1} & Integrated manuscript. MATHIC V7 cites this edition. & \textcolor{black!65}{Private}\\
-\textbf{Paper V2} & Reconciled manuscript, 27 pages. & \textcolor{black!65}{Private}\\
-\textbf{Paper V3} & Clarified the abstract. Section Q cites Lean V5. & \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/lineage/paper-2026-11-06/PAPER.pdf}{Paper}\\
-\textbf{MATHIC V2} & Defined midpoint placement under matching. & \textcolor{black!65}{Private}\\
-\textbf{MATHIC V4} & Bent-path audit with two Lean source files. & \textcolor{black!65}{Private}\\
-\textbf{Lean V5} & Restricted path distance to nonnegative values. & \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/references/historical/06_PrimeCrease.lean.txt}{Source}\, / \,\href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/references/historical/04_LEAN_VERIFICATION.md}{Record}\\
-\textbf{MATHIC V6} & Separated bounded certification from formal proof. & \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/references/historical/11_MATHIC.md}{Text}\\
-\textbf{MATHIC V7} & Nine theorems, 18 questions, 8 tests. Cites Lean V5. & \textcolor{black!65}{Private}\\
-\textbf{Lean V8} & Consolidated the proof in one file. & \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/lean/PrimeCrease.lean}{Source}\, / \,\href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/LEAN_VERIFICATION_CURRENT.md}{Record}\\
-\textbf{MATHIC V8.1} & Specified the scope of local closure. & \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/mathic/MATHIC_READER.pdf}{Reader}\, / \,\href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/mathic/LOCK.json}{Lock}\\
-\rowcolor{mist}\textbf{Release}&\textbf{7 November 2026}&\textbf{Public links}\\
-\textbf{Publication V2} & Revised Section Q and retained the V8 verification. & \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/paper/PAPER.pdf}{Paper}\, / \,\href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/ERRATA_AND_CURRENT_STATUS.md}{Notes}\\
-\end{tabular}\par
-\vspace{2pt}
-Private records require archive access. Page 1 links to public proof files and logs.\par}
+\hyperref[history]{Version history}\dotfill\pageref{history}\par
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }\clearpage \subsection{A. Introduction}\label{a.-introduction}
 
 Riemann's 1859 paper connects \hyperref[def_323]{prime} counting to the zeros of the \hyperref[def_330]{zeta function}, beginning with Euler's product over primes {[}\hyperref[ref-6]{6}{]}. Bombieri's exposition explains the hypothesis and why those zeros matter for the distribution of primes {[}\hyperref[ref-7]{7}{]}. That connection motivates this investigation. The results below concern a separately defined coordinate model; the shared appearance of one-half does not identify its events with zeta zeros.
@@ -185,7 +199,7 @@ For example, at address A\textsubscript{0}=3 the reading is r\textsubscript{0}(x
 
 Figure 1 compares two readings of the same locations: the \hyperref[def_320]{parent} address and the address relative to one-half. Changing the reference does not move the point.
 
-FIGURE 1
+\textbf{\color{pine}FIGURE 1}\nopagebreak
 
 \subsubsection{Relative coordinates in half-unit steps}\label{relative-coordinates-in-half-unit-steps}
 
@@ -272,7 +286,7 @@ This selection classifies labels. It does not say that a geometric point labeled
 
 Figure 2 separates the surviving \hyperref[def_323]{prime} labels from the excluded labels. The diagram illustrates the selection rule; it does not supply placement.
 
-FIGURE 2
+\textbf{\color{pine}FIGURE 2}\nopagebreak
 
 \subsubsection{Separate the family from the exclusions}\label{separate-the-family-from-the-exclusions}
 
@@ -320,7 +334,7 @@ Take the surviving \hyperref[def_314]{label} 7 with \hyperref[def_320]{parent} e
 
 Figure 3 shows the \hyperref[def_317]{matching} \hyperref[def_307]{event} on its identified \hyperref[def_320]{parent} span. The extension beyond that span does not change which endpoints define the \hyperref[def_318]{midpoint}.
 
-FIGURE 3
+\clearpage\textbf{\color{pine}FIGURE 3}\nopagebreak
 
 \subsubsection{Matching fixes the midpoint}\label{matching-fixes-the-midpoint}
 
@@ -407,7 +421,7 @@ Now apply f(x)=2x+3 to the entire \hyperref[def_320]{parent} and \hyperref[def_3
 
 Figure 4 follows the same \hyperref[def_314]{label} through four deliveries. Each new \hyperref[def_327]{record} changes the \hyperref[def_320]{parent} and \hyperref[def_307]{event} addresses while retaining the earlier records.
 
-FIGURE 4
+\textbf{\color{pine}FIGURE 4}\nopagebreak
 
 \subsubsection{Delivery mechanics through \texorpdfstring{Q\ensuremath{{}_3}}{Q3}}\label{delivery-mechanics-through-qux2083}
 
@@ -658,7 +672,7 @@ The questions belong to the proof \hyperref[def_327]{record}. Some are tests of 
   The 7 November replay reproduced all 128 boundary image disks exactly; separate geometry verification gave winding one. The 290 finite control passes belong to the historical \hyperref[def_327]{record} and were not rerun. Neither count is a universal RH conclusion. {[}Section L, ref. 16{]}
 \end{itemize}
 
-\clearpage\subsubsection{q.17 Is counting poles and line zeros at every height a new objection?}\label{q.17-is-counting-poles-and-line-zeros-at-every-height-a-new-objection}
+\clearpage\begingroup\fontsize{12}{17}\selectfont\setlength{\parskip}{9pt}\titlespacing*{\subsubsection}{0pt}{14pt}{5pt}\subsubsection{q.17 Is counting poles and line zeros at every height a new objection?}\label{q.17-is-counting-poles-and-line-zeros-at-every-height-a-new-objection}
 
 \begin{itemize}
 \tightlist
@@ -678,7 +692,7 @@ The questions belong to the proof \hyperref[def_327]{record}. Some are tests of 
   Recovery from Y alone agrees with full recovery exactly when the offset vanishes at that address. {[}Theorems 8--9 and Section K{]}
 \end{itemize}
 
-\subsubsection{q.19 Can I derive matching at the original address?}\label{v9match}
+\par\bigskip{\color{pine}\hrule}\medskip\subsubsection{q.19 Can I derive matching at the original address?}\label{v9match}
 The parent is the unit interval. I leave the event at $X$ and compare its two readings $X$ and $1-X$. I do not move the event to the center. With $Y$ held fixed set $H_Y(X)=\operatorname{Re}\zeta(X+iY)$.
 
 \textbf{Theorem P1 (bounded matching).} For $0\le X\le1$ and $14\le Y\le15$,
@@ -750,7 +764,7 @@ There is a second limit. Toggling just the largest base $M$ changes only its own
 
 \clearpage
 \subsubsection{Circuit MATHIC V9. Reproducing P1--P3}\label{v9cert}
-{\fontsize{10.5}{12.5}\selectfont
+{\fontsize{11.5}{15}\selectfont
 For a height interval of half-width $h$, enclose each phase at the midpoint and widen each component by $h\log n$. For a complex sum in $[a,b]+i[c,d]$ the squared modulus is at least
 $\max(a,-b,0)^2+\max(c,-d,0)^2$. Accept only a strict pass. Otherwise bisect and check both children. For P1 split both parameter intervals and check all four children. An unresolved leaf stops the run.
 
@@ -778,43 +792,43 @@ The \href{https://dlmf.nist.gov/24.8}{Bernoulli series} gives $|B_8(\{v\})|\le1/
 The code rounds outward on a $10^{-24}$ grid. Logarithms use range reduction and the odd series for $2\operatorname{atanh}$ through degree 53 with a geometric tail. For the exponential, divide the argument by 64 to bring its modulus below one, use degree 22 with error $3/23!$ per component and square six times.
 
 \textbf{Replay.} Copy the Python block after the typeset source into \texttt{CM\_RH\_Dyad\_01.py}. Run \texttt{python3 -I CM\_RH\_Dyad\_01.py} with Python 3.10 or later and assertions enabled. The separate Lean block checks the ten product equations and supporting implications. Python supplies the interval evidence. ChatGPT assisted with the design, proofs, code and writing of this extension.\par}
-\clearpage
+\clearpage\fontsize{12}{18}\selectfont\titlespacing*{\subsubsection}{0pt}{26pt}{8pt}
 
 \subsubsection{p.2 Disproof attempts and outcomes}\label{p.2-disproof-attempts-and-outcomes}
 
 \subsubsection{t.1 Break prime admission or move the midpoint}\label{t.1-break-prime-admission-or-move-the-midpoint}
 
-Try to admit a nonprime \hyperref[def_334]{survivor} or place an admitted matched \hyperref[def_307]{event} away from its \hyperref[def_320]{parent} \hyperref[def_318]{midpoint}. Theorem 1 characterizes the survivors exactly. Theorems 2--3 force each admitted event to its identified parent midpoint. Absolute X = \ensuremath{\frac12} additionally requires the common-\hyperref[def_308]{frame} hypothesis in Section I. The challenge is ruled out within those stated premises.
+Try to admit a nonprime \hyperref[def_334]{survivor} or place an admitted matched \hyperref[def_307]{event} away from its \hyperref[def_320]{parent} \hyperref[def_318]{midpoint}.\par Theorem 1 characterizes the survivors exactly. Theorems 2--3 force each admitted event to its identified parent midpoint. Absolute X = \ensuremath{\frac12} additionally requires the common-\hyperref[def_308]{frame} hypothesis in Section I. The challenge is ruled out within those stated premises.
 
 \subsubsection{t.2 Break the bend or introduce a second free coordinate}\label{t.2-break-the-bend-or-introduce-a-second-free-coordinate}
 
-Try to shift the relative origin away from the vertex or give one point on the turned line two altitude addresses. \textbf{Ruled out.} C(0) = v and Im C(Y) = Y. The two legs share the vertex, and the turned line has one free coordinate.
+Try to shift the relative origin away from the vertex or give one point on the turned line two altitude addresses.\par\textbf{Ruled out.} C(0) = v and Im C(Y) = Y. The two legs share the vertex, and the turned line has one free coordinate.
 
 \subsubsection{t.3 Lose a zero in either recovery}\label{t.3-lose-a-zero-in-either-recovery}
 
-Try to lose a crease zero, change its multiplicity, or lose an original nontrivial zero in the aggregate. \textbf{Ruled out in each stated domain.} The Y inverse and local factorization preserve the crease zeros. The poles and residues of D, together with the full relative address, preserve the original zeros and their multiplicities.
+Try to lose a crease zero, change its multiplicity, or lose an original nontrivial zero in the aggregate.\par\textbf{Ruled out in each stated domain.} The Y inverse and local factorization preserve the crease zeros. The poles and residues of D, together with the full relative address, preserve the original zeros and their multiplicities.
 
 \subsubsection{t.4 Break prime-spectrum agreement}\label{t.4-break-prime-spectrum-agreement}
 
-Compare the analytically continued \hyperref[def_323]{prime} formula with the classical zeta readout on the crease. \textbf{Exact agreement.} The Euler product gives the same function on X \textgreater{} 1, and uniqueness of analytic continuation carries that equality to the crease.
+Compare the analytically continued \hyperref[def_323]{prime} formula with the classical zeta readout on the crease.\par\textbf{Exact agreement.} The Euler product gives the same function on X \textgreater{} 1, and uniqueness of analytic continuation carries that equality to the crease.
 
-\clearpage\subsubsection{t.5 Manufacture cancellation by rotating the output}\label{t.5-manufacture-cancellation-by-rotating-the-output}
+\clearpage\noindent{\bfseries\color{pine}p.2 Disproof attempts and outcomes (continued)}\par\subsubsection{t.5 Manufacture cancellation by rotating the output}\label{t.5-manufacture-cancellation-by-rotating-the-output}
 
-Rotate the whole complex output and test whether a nonzero value can become zero. \textbf{Ruled out.} For real \ensuremath{\theta}, \textbar exp(i\ensuremath{\theta}) \ensuremath{\zeta}(s)\textbar\ensuremath{{}^2} = \textbar \ensuremath{\zeta}(s)\textbar\ensuremath{{}^2}.
+Rotate the whole complex output and test whether a nonzero value can become zero.\par\textbf{Ruled out.} For real \ensuremath{\theta}, \textbar exp(i\ensuremath{\theta}) \ensuremath{\zeta}(s)\textbar\ensuremath{{}^2} = \textbar \ensuremath{\zeta}(s)\textbar\ensuremath{{}^2}.
 
 \subsubsection{t.6 Hide displacement through mirror balance}\label{t.6-hide-displacement-through-mirror-balance}
 
-Test whether opposite offsets can cancel in the aggregate while each remains nonzero. \textbf{The control defeats that shortcut.} A pair d,\ensuremath{-}d has signed sum zero for every d.~Signed pair balance cannot certify \hyperref[def_301]{cancellation} at each original address.
+Test whether opposite offsets can cancel in the aggregate while each remains nonzero.\par\textbf{The control defeats that shortcut.} A pair d,\ensuremath{-}d has signed sum zero for every d.~Signed pair balance cannot certify \hyperref[def_301]{cancellation} at each original address.
 
 \subsubsection{t.7 Challenge the bounded certificate and finite controls}\label{t.7-challenge-the-bounded-certificate-and-finite-controls}
 
-Section L derives the bounded conclusion under the reviewed analytic bounds. Its included certificate and verifier passed the 7 November 128-disk replay and winding check in the retained implementation. The historical 290 finite controls remain separate. This bounded verification is not an independent new enclosure implementation or a full-strip placement theorem. {[}16{]}
+Section L derives the bounded conclusion under the reviewed analytic bounds. Its included certificate and verifier passed the 7 November 128-disk replay and winding check in the retained implementation.\par The historical 290 finite controls remain separate. This bounded verification is not an independent new enclosure implementation or a full-strip placement theorem. {[}16{]}
 
 \subsubsection{t.8 Challenge by counting at every height}\label{t.8-challenge-by-counting-at-every-height}
 
-Compare the full pole count and the crease-zero count, including multiplicities. For each T \textgreater{} 0 use the signed open window \ensuremath{-}T \textless{} Im \ensuremath{\rho} \textless{} T in the full strip and \ensuremath{-}T \textless{} Y \textless{} T on the crease. Both counts exclude the endpoints. \textbf{Duplicate of the full RH claim.} Since crease zeros are already included with \hyperref[def_317]{matching} multiplicities, equality at every cutoff is equivalent to equality of the two families.
+Compare the full pole count and the crease-zero count, including multiplicities. For each T \textgreater{} 0 use the signed open window \ensuremath{-}T \textless{} Im \ensuremath{\rho} \textless{} T in the full strip and \ensuremath{-}T \textless{} Y \textless{} T on the crease. Both counts exclude the endpoints.\par\textbf{Duplicate of the full RH claim.} Since crease zeros are already included with \hyperref[def_317]{matching} multiplicities, equality at every cutoff is equivalent to equality of the two families.
 
-\clearpage\setlength{\parskip}{5pt}\subsection{Index of definitions}\label{index-of-definitions}
+\clearpage\endgroup\setlength{\parskip}{5pt}\subsection{Index of definitions}\label{index-of-definitions}
 
 Definitions specify the declared domains and meanings; numerical entries are worked instances. Linked terms open these entries. A linked definition heading returns to a first use; Previous View or Back returns to your exact reading position. For n\ensuremath{\ge}1, D(n) denotes the positive divisors of n; S and C are the survivor and composite sets of Section b.1.
 
@@ -961,20 +975,31 @@ X line / signed Y chart --- The prime-record construction uses an affine real X 
 \phantomsection\label{ref-17}{[}17{]} Consolidated PrimeCrease source and successful V8 verification; historical V5 archive. \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/main/lean/PrimeCrease.lean}{Current source.} \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/main/LEAN_VERIFICATION_CURRENT.md}{Verification.}
 
 \normalsize\setlength{\parskip}{6pt}\clearpage\subsection{Q. Formal verification and source notes}\label{q.-formal-verification-and-source-notes}
-\textbf{V9 companion.} Save the Lean block between the source markers as \texttt{EZPR\_V9.lean}. With Lean 4.34.0-rc2 run \texttt{lean -DwarningAsError=true EZPR\_V9.lean}. All five declarations compiled. They check the exact generator product criterion, equality under separation, integer-grid centering, nearest-choice recovery and a conditional grid error estimate. The slope, sign and complex separation inequalities in Section P are computer-assisted results outside this Lean check.
+{\small\setlength{\parskip}{6pt}\renewcommand{\arraystretch}{1.17}
+\textbf{V9 companion.} The five declarations below compiled with Lean 4.34.0-rc2 in the namespace \texttt{EZPR.V9}. The analytic slope, sign and complex separation bounds in \hyperref[v9match]{Section P} rely on written arguments and interval arithmetic outside Lean.
+\par\smallskip
+{\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\toprule\textbf{V9 statement} & \textbf{Lean declaration}\\\midrule
+Ten product equations select exactly the primes & \texttt{exact\_generator\_test}\\
+Equal signals identify inputs under separation & \texttt{match\_of\_separation}\\
+Equal integer readings imply twice the position equals the span & \texttt{center}\\
+A strict error margin selects the nearer candidate & \texttt{nearest}\\
+Two conditional bounds control integer displacement & \texttt{stable}\\
+\bottomrule\end{tabular*}\par}
 
 
-Historical V8 verification. The archived project supplies one consolidated PrimeCrease.lean, with no local proof-file imports. Its exact source passed compilation with warnings treated as errors and the one-module Lake build using Lean 4.34.0-rc2 and Mathlib revision 85e3a25e006c35636f0e53b0e9296caca2685bc0. The preserved logs report only propext, Classical.choice and Quot.sound. The source and pinned environment are unchanged from verified V8; no new Lean run was needed for this editorial successor. Theorems 4--6 retain written proofs. The table states the formal correspondence and preserves each statement's hypotheses. {[}17{]}
+
+\par\medskip\textbf{V8 verification.} The archived \texttt{PrimeCrease.lean} compiled with warnings treated as errors under Lean 4.34.0-rc2 and Mathlib revision \texttt{85e3a25e006c35636f0e53b0e9296caca2685bc0} [17]. The logs report only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Theorems 4--6 retain written proofs. The selected declarations below retain their original hypotheses.
+\setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4797}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5203}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Claim
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Lean declaration
-\end{minipage} \\
+\textbf{V8 statement}\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Lean declaration}\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -999,7 +1024,38 @@ full\_coverage\_iff\_placement\strut
 \end{minipage} \\
 \end{longtable}
 
-Reproduction. From the included lean directory, with the pinned toolchain installed, run lake env lean -DwarningAsError=true PrimeCrease.lean, then lake build. Dependency retrieval requires network access. The included receipt and logs record the successful prior compilation and build of this unchanged source; the earlier V5 two-file instructions are historical. For the bounded contour replay, run python3 evidence/contour/replay.py from the extracted packet root. The included 7 November result records 128 exact disk matches and winding one. The launcher uses the retained arithmetic implementation; no independent new enclosure implementation or proof-kernel check is claimed.
+\textbf{Reproduction.} From the \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/tree/main/lean}{reviewer folder}, run \texttt{python3 -I check.py} to compare the embedded programs, build both Lean modules and run the interval verifier. For the V9 companion alone, run \texttt{lean -DwarningAsError=true EZPR\_V9.lean}. Initial dependency retrieval requires network access.
+
+\textbf{Contour replay.} From the repository root, run \texttt{python3 evidence/contour/replay.py}. The 7 November record reports 128 exact disk matches and winding number one. This replay uses the retained arithmetic implementation. It supplies no independent enclosure implementation or Lean verification.\par}
+\clearpage
+\subsection{Version history}\label{history}
+{\fontsize{10.5}{14}\selectfont\setlength{\parskip}{2pt}
+The paper, MATHIC and Lean files have separate version numbers. The paper presents the argument, the MATHIC records its tests, and Lean checks selected statements under their stated hypotheses.\par
+\vspace{3pt}
+\renewcommand{\arraystretch}{1.52}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{92pt}p{268pt}r@{}}
+\rowcolor{mist}\textbf{Archive record}&\textbf{6 November 2026}&\textbf{Public links}\\
+\textbf{Paper V1} & Integrated manuscript. MATHIC V7 cites this edition. & \textcolor{black!65}{Private}\\
+\textbf{Paper V2} & Reconciled manuscript, 27 pages. & \textcolor{black!65}{Private}\\
+\textbf{Paper V3} & Clarified the abstract. Section Q cites Lean V5. & \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/lineage/paper-2026-11-06/PAPER.pdf}{Paper}\\
+\textbf{MATHIC V2} & Defined midpoint placement under matching. & \textcolor{black!65}{Private}\\
+\textbf{MATHIC V4} & Bent-path audit with two Lean source files. & \textcolor{black!65}{Private}\\
+\textbf{Lean V5} & Restricted path distance to nonnegative values. & \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/references/historical/06_PrimeCrease.lean.txt}{Source}\, / \,\href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/references/historical/04_LEAN_VERIFICATION.md}{Record}\\
+\textbf{MATHIC V6} & Separated bounded certification from formal proof. & \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/references/historical/11_MATHIC.md}{Text}\\
+\textbf{MATHIC V7} & Nine theorems, 18 questions, 8 tests. Cites Lean V5. & \textcolor{black!65}{Private}\\
+\textbf{Lean V8} & Consolidated the proof in one file. & \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/lean/PrimeCrease.lean}{Source}\, / \,\href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/LEAN_VERIFICATION_CURRENT.md}{Record}\\
+\textbf{MATHIC V8.1} & Specified the scope of local closure. & \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/mathic/MATHIC_READER.pdf}{Reader}\, / \,\href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/mathic/LOCK.json}{Lock}\\
+\rowcolor{mist}\textbf{Release}&\textbf{7 November 2026}&\textbf{Public links}\\
+\textbf{Publication V2} & Revised Section Q and retained the V8 verification. & \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/paper/PAPER.pdf}{Paper}\, / \,\href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/ERRATA_AND_CURRENT_STATUS.md}{Notes}\\
+\rowcolor{mist}\textbf{Review revision}&\textbf{31 December 2026}&\textbf{Public links}\\
+\textbf{Paper V9} & Added Q19--Q22 and the interval calculation. & \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/tree/main/revisions/2026-12-31-v9}{Source}\\
+\textbf{MATHIC V9} & Recorded the finite tests and their limits. & \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/main/revisions/2026-12-31-v9/Prime_Crease_MATHIC_V9.md}{Text}\\
+\textbf{Lean V9} & Added five declarations alongside V8. & \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/main/lean/EZPR_V9.lean}{Source}\, / \,\href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/main/lean/VERIFICATION.md}{Record}\\
+\end{tabular}\par
+\vspace{2pt}
+\medskip Private records require archive access. The \hyperref[abstract]{first page} links to public proof files and logs.\par}
+\vfill
+\hyperref[contents]{Return to contents}\hfill\hyperref[q.-formal-verification-and-source-notes]{Formal verification}\par
 
 \end{document}
 % BEGIN PYTHON
