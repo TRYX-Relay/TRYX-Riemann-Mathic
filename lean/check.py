@@ -12,9 +12,15 @@ FILES = ("EZPR_V9.pdf", "EZPR_V9.tex", "EZPR_V9_Figures.pdf", "EZPR_V9.lean",
 def verify_files():
     for name in (*FILES, "tools/re6b/index.html", "tools/re6b/app.js",
                  "tools/re6b/phase.js", "tools/re6b/3E6B_REFERENCE.html",
-                 "tools/zeta-sniffer/index.html", "tools/zeta-sniffer/engine.js"):
+                 "tools/re6b/3E6B_RESPONSIVE.html", "tools/zeta-sniffer/index.html", "tools/zeta-sniffer/engine.js"):
         if not (HERE / name).is_file():
             raise SystemExit(f"Missing reviewer file: {name}")
+    ref = HERE / "tools" / "re6b"
+    responsive = (ref / "3E6B_RESPONSIVE.html").read_bytes()
+    before, marker, rest = responsive.partition(b'<style id="mobile-layout">')
+    _, end, after = rest.partition(b"</style>\n")
+    if not marker or not end or before + after != (ref / "3E6B_REFERENCE.html").read_bytes():
+        raise SystemExit("3E6B editions differ beyond the responsive stylesheet")
     tex = (HERE / "EZPR_V9.tex").read_text(encoding="utf-8")
     for label, name in [("PYTHON", "CM_RH_Dyad_01.py"), ("LEAN", "EZPR_V9.lean")]:
         start, end = f"% BEGIN {label}\n", f"% END {label}"
