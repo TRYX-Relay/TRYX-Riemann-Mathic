@@ -2,6 +2,16 @@
 
 Virgil Lee Gattenby · Publication successor · 7 November 2026
 
+## [V9 review revision · 31 December 2026](revisions/2026-12-31-v9/)
+
+[Read the 31-page paper](revisions/2026-12-31-v9/EZPR_V9.pdf) · [Master MATHIC V9 candidate](revisions/2026-12-31-v9/Prime_Crease_MATHIC_V9.md) · [Run the circuit](revisions/2026-12-31-v9/CM_RH_Dyad_01.py) · [Lean companion](revisions/2026-12-31-v9/EZPR_V9.lean)
+
+Section P, questions 19–22 (pages 19–22), tests whether a single derivative contrast distinguishes the prime subset from the other 1,023 choices of generators through 11. The calculation covers heights 14 through 15. The proof of matching in that band uses a separate slope estimate. Universal placement remains open.
+
+The V9 directory includes the manuscript source, figures and reproduction instructions. V8.1 remains locked. The links and publication receipts below describe the November edition.
+
+## [7 November 2026 publication](https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/tree/ead43c7bf06d5032e9779375bb83b6ace9969234)
+
 A paper, MATHIC and reproducible research packet for admitted prime-record closure, exact signed critical-line readout and bounded contour evidence. Universal Riemann-hypothesis placement remains open.
 
 | Component | Open |
