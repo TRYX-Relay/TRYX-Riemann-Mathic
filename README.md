@@ -2,6 +2,10 @@
 
 **Virgil Lee Gattenby** · [ORCID](https://orcid.org/0009-0005-3096-1798) · V9 review revision · 31 December 2026
 
+**[Complete Lean reviewer package](lean/README.md)** · [RE6B](lean/tools/re6b/index.html) · [Zeta sniffer](lean/tools/zeta-sniffer/index.html) · [Build and test results](lean/VERIFICATION.md)
+
+From the repository root, run `python3 -I lean/check.py` to compare copies, build both Lean modules and run the interval verifier.
+
 **[Read the 31-page manuscript](revisions/2026-12-31-v9/EZPR_V9.pdf)** · [Master MATHIC V9 candidate](revisions/2026-12-31-v9/Prime_Crease_MATHIC_V9.md) · [Source and reproduction guide](revisions/2026-12-31-v9/README.md) · [Earlier editions](#earlier-editions)
 
 ## What can two endpoint readings tell us?
@@ -66,7 +70,7 @@ Download the [complete publication ZIP](RIEMANN_PUBLICATION_20261107.zip), extra
 
 The [reader guide](READERS_GUIDE.md) maps the paper to the MATHIC and definitions. The November paper includes internal definition links, return routes, a corrected contents page and current Section Q instructions. The [dated evidence note](ERRATA_AND_CURRENT_STATUS.md) explains what changed. PDF links to included files work from the extracted folders, subject to the reader's external-file security settings. GitHub's PDF preview may not follow these local routes.
 
-The November formal project has one proof file, [PrimeCrease.lean](lean/PrimeCrease.lean), and [saved successful verification](LEAN_VERIFICATION_CURRENT.md). The source and pinned environment match that verification; Lean was not rerun for publication. The [contour replay](evidence/contour/README.md) includes its certificate, arithmetic implementation, exact geometry verifier and saved 128-disk replay.
+The November formal project has one proof file, [PrimeCrease.lean](lean/PrimeCrease.lean), and [saved successful verification](LEAN_VERIFICATION_CURRENT.md). The December [combined build](lean/VERIFICATION.md) checked it alongside V9. The [contour replay](evidence/contour/README.md) includes its certificate, arithmetic implementation, exact geometry verifier and saved 128-disk replay.
 
 ### November results
 

@@ -4,6 +4,8 @@ Virgil Lee Gattenby · 31 December 2026
 
 [Read the paper](EZPR_V9.pdf) · [Read the master MATHIC](Prime_Crease_MATHIC_V9.md) · [Return to the November edition](https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/tree/ead43c7bf06d5032e9779375bb83b6ace9969234)
 
+[Complete Lean package](../../lean/README.md) · [RE6B](../../lean/tools/re6b/index.html) · [Zeta sniffer](../../lean/tools/zeta-sniffer/index.html) · [Cite V9](CITATION.cff)
+
 The original paper's sections A–Q, eight figures and dated references are retained. The abstract and cross-references point to four new questions in Section P.
 
 | Page | Question | Result |
@@ -28,7 +30,7 @@ pdflatex -halt-on-error EZPR_V9.tex
 ```
 
 - [Python verifier](CM_RH_Dyad_01.py) and [derivation](CM_RH_Dyad_01.md). Use Python 3.10 or later with assertions enabled. The expected leaf counts are 5,340 for the contrast, 2,320 for the slope and 3,160 for the residual.
-- [Lean companion](EZPR_V9.lean). Lean 4.34.0-rc2 with Std checks five declarations including the finite product criterion. The analytic inequalities rely on the interval program and written arguments. The [earlier Lean project](../../lean/) retains its own scope.
+- [Lean companion](EZPR_V9.lean). Lean 4.34.0-rc2 with Std checks five declarations including the finite product criterion. The analytic inequalities rely on the interval program and written arguments. The [joint build](../../lean/VERIFICATION.md) also loads the November module.
 - [LaTeX source](EZPR_V9.tex) and [eight figures](EZPR_V9_Figures.pdf). Preserve both filenames. The source also includes copies of both verification programs after the typeset article. Build in a separate working folder to preserve the distributed PDF.
 - [V8.1 lock](../../mathic/LOCK.json) and [contour replay](../../evidence/contour/README.md). The historical 290 controls remain a reported count. The current replay checked all 128 contour enclosures.
 

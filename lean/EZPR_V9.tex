@@ -1,0 +1,1309 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.95in,includefoot]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array,calc}
+\pdfminorversion=7
+\usepackage[T1]{fontenc}
+\usepackage{float}\usepackage{lmodern,microtype,parskip,xurl,titlesec,fancyhdr}
+\usepackage[table]{xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{pine}{HTML}{175C60}
+\definecolor{mist}{HTML}{EDF4F2}
+\titleformat{\section}{\large\bfseries\color{pine}}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{pine}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+
+\fancyhead[L]{\footnotesize\color{pine}Euler-Zeno in Prime Relatives (EZPR)}
+\fancyhead[R]{\footnotesize Gattenby\quad\thepage}
+\hypersetup{pdftitle={Euler-Zeno in Prime Relatives (EZPR)},pdfauthor={Virgil Lee Gattenby},colorlinks,allcolors=pine}
+\setcounter{secnumdepth}{0}
+\titleformat{\subsection}{\large\bfseries\color{pine}}{}{0pt}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{pine}}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{7pt}{2pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\raggedbottom\emergencystretch=3em
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{pine} Euler-Zeno in Prime Relatives (EZPR)}\\[7pt]
+An Infinite-Address Relative-Coordinate Model\\
+Virgil Lee Gattenby\\
+7 November 2026 edition \textperiodcentered{} V9 review revision, 31 December 2026
+
+\end{center}\subsection{Abstract}\label{abstract}
+
+I draw a line. I identify its ends and compare a point's position from each side. When both readings use the same span and match, the point can only be halfway between them.
+
+\phantomsection\label{use_320}{}For each \hyperref[def_320]{parent} segment, I retain the identity of the event and measure its position from both ends. This gives a conditional \phantomsection\label{use_316}{}\hyperref[def_316]{local closure} rule. Any labels could satisfy it. What can the readings tell us about the labels themselves?
+
+\phantomsection\label{use_315}{}In Euler-Zeno in Prime Relatives (EZPR), I separate the original matching rule from a new measurement. I admit every subset of the integers 2 through 11, including \hyperref[def_304]{composite} bases. Each subset supplies ten coefficients by a divisor-power rule with a fixed analytic tail. At each known height from 14 through 15, one complex derivative difference across the unit interval separates the prime selection from all 1,023 alternatives by more than $1/30$ in modulus.
+
+\phantomsection\label{use_330}{}On this band a positive slope bound forces equal readings at any original zero of the Riemann \hyperref[def_330]{zeta function}. At the unique zero in the band every rival function has modulus greater than $1/100$. The slope argument also works with ordinary logarithms. The prime-dependent result is recovery within the specified family. It does not pair individual primes with zeros or establish universal placement.
+
+\textbf{New results.} \hyperref[v9match]{Section P, Q19--Q22} gives the proofs, two limits on extension and the \hyperref[v9cert]{interval calculation}. Historical \hyperref[def_315]{Lean} results and the bounded contour certificate retain their original scope.
+
+\vfill
+{\color{pine}\hrule}\vspace{4pt}
+{\small\color{pine}\sffamily
+\noindent \hyperref[history]{\textbf{History $\rightarrow$ p. 2}}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/main/revisions/2026-12-31-v9/EZPR_V9.pdf}{V9 PDF}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/tree/main/lean}{Lean package}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/tree/main/lean/tools/re6b}{RE6B}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/tree/main/lean/tools/zeta-sniffer}{Zeta sniffer}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/tree/main/revisions/2026-12-31-v9}{V9 source}\par
+\vspace{1pt}
+\noindent \makebox[145pt][l]{\href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/lineage/paper-2026-11-06/PAPER.pdf}{\textbf{6 Nov 2026} / Paper V3}}\hfill \makebox[25pt][l]{\textbf{V5}}\hfill \makebox[\dimexpr\linewidth-170pt\relax][s]{\href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/references/historical/05_LocalClosure.lean.txt}{LocalClosure}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/references/historical/06_PrimeCrease.lean.txt}{PrimeCrease}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/references/historical/04_LEAN_VERIFICATION.md}{Verification}}\par
+\noindent \makebox[145pt][l]{\href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/paper/PAPER.pdf}{\textbf{7 Nov 2026} / Public V2}}\hfill \makebox[25pt][l]{\textbf{V8}}\hfill \makebox[\dimexpr\linewidth-170pt\relax][s]{\href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/lean/PrimeCrease.lean}{PrimeCrease}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/LEAN_VERIFICATION_CURRENT.md}{Verification}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/verification/lean-compile.log}{Lean log}\hfill \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/verification/lake-build.log}{Build log}}\par
+\footnotesize V5 links open archived source text. The 7 November paper uses the 6 November V8 verification.\par}
+\clearpage{\fontsize{10.5}{11.5}\selectfont\setlength{\parskip}{0.5pt}\subsection{Contents}\label{contents}
+
+\hyperref[abstract]{Abstract}\dotfill\pageref{abstract}\par
+
+\hyperref[a.-introduction]{A. Introduction}\dotfill\pageref{a.-introduction}\par
+
+\begingroup\leftskip=16pt
+\hyperref[a.1-delivery-mechanics-and-relative-addresses]{a.1 Delivery mechanics and relative addresses}\dotfill\pageref{a.1-delivery-mechanics-and-relative-addresses}\par
+\endgroup
+
+\hyperref[b.-definitions-and-retained-state]{B. Definitions and retained state}\dotfill\pageref{b.-definitions-and-retained-state}\par
+
+\begingroup\leftskip=16pt
+\hyperref[b.1-candidates-and-cancellation]{b.1 Candidates and cancellation}\dotfill\pageref{b.1-candidates-and-cancellation}\par
+
+\hyperref[b.2-records-parents-and-positions]{b.2 Records, parents and positions}\dotfill\pageref{b.2-records-parents-and-positions}\par
+
+\hyperref[b.3-relative-readings-incidence-and-matching]{b.3 Relative readings, incidence and matching}\dotfill\pageref{b.3-relative-readings-incidence-and-matching}\par
+
+\hyperref[b.4-retention-and-terminology]{b.4 Retention and terminology}\dotfill\pageref{b.4-retention-and-terminology}\par
+\endgroup
+
+\hyperref[c.-prime-survivor-equivalence-theorem]{C. Prime Survivor Equivalence Theorem}\dotfill\pageref{c.-prime-survivor-equivalence-theorem}\par
+
+\hyperref[d.-unique-matched-midpoint-theorem]{D. Unique Matched Midpoint Theorem}\dotfill\pageref{d.-unique-matched-midpoint-theorem}\par
+
+\hyperref[e.-local-prime-family-closure-theorem]{E. Local Prime-Family Closure Theorem}\dotfill\pageref{e.-local-prime-family-closure-theorem}\par
+
+\hyperref[f.-affine-preservation-theorem]{F. Affine Preservation Theorem}\dotfill\pageref{f.-affine-preservation-theorem}\par
+
+\hyperref[g.-recursive-preservation-theorem]{G. Recursive Preservation Theorem}\dotfill\pageref{g.-recursive-preservation-theorem}\par
+
+\hyperref[h.-recoverable-carry-is-injective-theorem]{H. Recoverable Carry is Injective Theorem}\dotfill\pageref{h.-recoverable-carry-is-injective-theorem}\par
+
+\begingroup\leftskip=16pt
+\hyperref[h.1-worked-example-keep-the-same-record]{h.1 Worked example --- Keep the same record}\dotfill\pageref{h.1-worked-example-keep-the-same-record}\par
+\endgroup
+
+\hyperref[i.-common-frame-prime-crease]{I. Common-frame prime crease}\dotfill\pageref{i.-common-frame-prime-crease}\par
+
+\hyperref[j.-exact-critical-line-readout]{J. Exact critical-line readout}\dotfill\pageref{j.-exact-critical-line-readout}\par
+
+\hyperref[k.-prime-power-transform-and-pole-recovery]{K. Prime-power transform and pole recovery}\dotfill\pageref{k.-prime-power-transform-and-pole-recovery}\par
+
+\hyperref[l.-certified-placement-in-a-bounded-rectangle]{L. Certified placement in a bounded rectangle}\dotfill\pageref{l.-certified-placement-in-a-bounded-rectangle}\par
+
+\hyperref[m.-summary-of-results]{M. Summary of results}\dotfill\pageref{m.-summary-of-results}\par
+
+\hyperref[n.-discussion-and-conclusion]{N. Discussion and conclusion}\dotfill\pageref{n.-discussion-and-conclusion}\par
+
+\hyperref[o.-methodological-note]{O. Methodological note}\dotfill\pageref{o.-methodological-note}\par
+
+\hyperref[p.-cross-examination-and-disproof-tests]{P. Cross-examination and disproof tests}\dotfill\pageref{p.-cross-examination-and-disproof-tests}\par
+
+\begingroup\leftskip=16pt
+\hyperref[p.1-proof-cross-examination]{p.1 Proof cross-examination}\dotfill\pageref{p.1-proof-cross-examination}\par\hyperref[v9match]{Q19--Q22. Bounded matching and generator recovery}\dotfill\pageref{v9match}\par
+
+\hyperref[p.2-disproof-attempts-and-outcomes]{p.2 Disproof attempts and outcomes}\dotfill\pageref{p.2-disproof-attempts-and-outcomes}\par
+\endgroup
+
+\hyperref[index-of-definitions]{Index of definitions}\dotfill\pageref{index-of-definitions}\par
+
+\hyperref[references]{References}\dotfill\pageref{references}\par
+
+\hyperref[q.-formal-verification-and-source-notes]{Q. Formal verification and source notes}\dotfill\pageref{q.-formal-verification-and-source-notes}\par
+
+\par\vfill
+\subsection{Version history}\label{history}
+{\fontsize{9.5}{11}\selectfont\setlength{\parskip}{2pt}
+The paper, MATHIC and Lean files have separate version numbers. The paper presents the argument, the MATHIC records its tests, and Lean checks selected statements under their stated hypotheses.\par
+\vspace{3pt}
+\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{83pt}p{280pt}r@{}}
+\rowcolor{mist}\textbf{Archive record}&\textbf{6 November 2026}&\textbf{Public links}\\
+\textbf{Paper V1} & Integrated manuscript. MATHIC V7 cites this edition. & \textcolor{black!65}{Private}\\
+\textbf{Paper V2} & Reconciled manuscript, 27 pages. & \textcolor{black!65}{Private}\\
+\textbf{Paper V3} & Clarified the abstract. Section Q cites Lean V5. & \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/lineage/paper-2026-11-06/PAPER.pdf}{Paper}\\
+\textbf{MATHIC V2} & Defined midpoint placement under matching. & \textcolor{black!65}{Private}\\
+\textbf{MATHIC V4} & Bent-path audit with two Lean source files. & \textcolor{black!65}{Private}\\
+\textbf{Lean V5} & Restricted path distance to nonnegative values. & \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/references/historical/06_PrimeCrease.lean.txt}{Source}\, / \,\href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/references/historical/04_LEAN_VERIFICATION.md}{Record}\\
+\textbf{MATHIC V6} & Separated bounded certification from formal proof. & \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/references/historical/11_MATHIC.md}{Text}\\
+\textbf{MATHIC V7} & Nine theorems, 18 questions, 8 tests. Cites Lean V5. & \textcolor{black!65}{Private}\\
+\textbf{Lean V8} & Consolidated the proof in one file. & \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/lean/PrimeCrease.lean}{Source}\, / \,\href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/LEAN_VERIFICATION_CURRENT.md}{Record}\\
+\textbf{MATHIC V8.1} & Specified the scope of local closure. & \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/mathic/MATHIC_READER.pdf}{Reader}\, / \,\href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/mathic/LOCK.json}{Lock}\\
+\rowcolor{mist}\textbf{Release}&\textbf{7 November 2026}&\textbf{Public links}\\
+\textbf{Publication V2} & Revised Section Q and retained the V8 verification. & \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/paper/PAPER.pdf}{Paper}\, / \,\href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/ead43c7bf06d5032e9779375bb83b6ace9969234/ERRATA_AND_CURRENT_STATUS.md}{Notes}\\
+\end{tabular}\par
+\vspace{2pt}
+Private records require archive access. Page 1 links to public proof files and logs.\par}
+}\clearpage \subsection{A. Introduction}\label{a.-introduction}
+
+Riemann's 1859 paper connects \hyperref[def_323]{prime} counting to the zeros of the \hyperref[def_330]{zeta function}, beginning with Euler's product over primes {[}\hyperref[ref-6]{6}{]}. Bombieri's exposition explains the hypothesis and why those zeros matter for the distribution of primes {[}\hyperref[ref-7]{7}{]}. That connection motivates this investigation. The results below concern a separately defined coordinate model; the shared appearance of one-half does not identify its events with zeta zeros.
+
+I named this construction Euler-Zeno in \hyperref[def_323]{Prime} Relatives (\hyperref[def_306]{EZPR}): a nod to Euler's primes and Zeno's half-steps. The construction and the claims below are mine.
+
+The value is the same. Its address is different.
+
+\phantomsection\label{use_308}{}That distinction is where this construction starts. I can move a reference without changing its value. I can also give two different numbers the same location without making them the same number. To keep those statements straight, I need the number, its address and the \hyperref[def_308]{frame} that makes the address meaningful.
+
+\phantomsection\label{use_327}{}First, remove zero and one from the \hyperref[def_302]{candidate} family. Then remove the composites. Nine leaves because three times three is nine. Seven stays. The surviving labels are the \hyperref[def_323]{primes}. A number can leave the active comparison while its \hyperref[def_327]{record} stays available.
+
+Now the placement question: where does a surviving number\textquotesingle s comparison occur? I give the \hyperref[def_307]{event} an identified \hyperref[def_320]{parent} segment and read its position from both ends. The rule is that the two relative readings match. Equal progress from opposite ends of the same span puts the event halfway between them. The proof is short. Keeping track of what the proof actually uses takes more care.
+
+Selection tells me which numbers remain. \hyperref[def_317]{Matching} tells me where their events sit. The first does not silently supply the second. In this paper, matching is an explicit rule of the construction.
+
+Two, three and seven can therefore share a \hyperref[def_318]{midpoint} and still be two, three and seven. A coordinate is not an identity shredder. Their labels and histories stay with their \hyperref[def_327]{records}. If their \hyperref[def_320]{parent} spans differ, their actual locations can differ too: halfway along one span is not necessarily the same address as halfway along another.
+
+This is where I use \hyperref[def_312]{infinite addressing}. I define the whole family, take an arbitrary member and prove the relation for it. The argument then covers every member. I do not need to plot each one to state that result. That is a universal argument, not a claim that a machine has finished an infinite run.
+
+The research began with the \hyperref[def_330]{Riemann hypothesis}, which states that every nontrivial zeta zero has real part one-half {[}4, §25.10{]}. Sections C--H establish the coordinate construction. Sections I--L then use the common \hyperref[def_308]{frame} to derive the critical-line readout, recover original zero positions through the \hyperref[def_323]{prime}-power transform, and certify placement in one rectangle.
+
+\phantomsection\label{use_335}{}The order matters: identify the \hyperref[def_327]{record}, select the \hyperref[def_323]{prime}, place its \hyperref[def_317]{matching} \hyperref[def_307]{event}, then follow it through a change of \hyperref[def_308]{frame} and another \hyperref[def_309]{generation}. At the end, recover what was carried. Each step has to leave the next one something it can actually use. The companion README gives the exact \hyperref[def_315]{Lean} \hyperref[def_335]{coverage} and reproduction details.
+
+\subsubsection{a.1 Delivery mechanics and relative addresses}\label{a.1-delivery-mechanics-and-relative-addresses}
+
+\phantomsection\label{use_321}{}Follow the same \hyperref[def_321]{participant} through a change of address. Its identity stays with the \hyperref[def_327]{record}, and earlier records remain available for comparison. A new address does not require a new identity.
+
+Definition --- The continuing witness and its relative address.
+
+A witness here is the identified \hyperref[def_321]{participant} being tracked. Let W denote that identity, n a nonnegative stage number, and A\textsubscript{n} its address on the chosen real coordinate line. For any position x on that line, define
+
+\phantomsection\label{EQ01}r\textsubscript{n}(x) = x \ensuremath{-} A\textsubscript{n}~~EQ01
+
+Consequently,
+
+\phantomsection\label{EQ02}r\textsubscript{n}(A\textsubscript{n}) = 0~~EQ02
+
+This is a translation of the coordinate origin {[}\hyperref[ref-2]{2}, Chapter 2{]}: the witness is at zero relative to its own address. The zero is a reference reading, not a claim that the witness has disappeared or that a \hyperref[def_330]{zeta function} vanishes.
+
+For example, at address A\textsubscript{0}=3 the reading is r\textsubscript{0}(x)=x\ensuremath{-}3. At address A\textsubscript{1}=8 it is r\textsubscript{1}(x)=x\ensuremath{-}8. The witness reads zero at each of those addresses. The addresses differ; the tracked identity W does not. These chosen addresses illustrate the definition; the formula does not generate the next address.
+
+Figure 1 compares two readings of the same locations: the \hyperref[def_320]{parent} address and the address relative to one-half. Changing the reference does not move the point.
+
+FIGURE 1
+
+\subsubsection{Relative coordinates in half-unit steps}\label{relative-coordinates-in-half-unit-steps}
+
+{\centering\includegraphics[page=1,width=5.83333in,height=1.37731in]{EZPR_V9_Figures.pdf}\par}
+
+A: reference address. r(x): relative reading. Dashed line aligns the same location in both charts.
+
+EQ01--EQ02. Set A = \ensuremath{\frac12}. \hyperref[def_320]{Parent} readings 0, \ensuremath{\frac12}, 1, 1\ensuremath{\frac12}, 2 become \ensuremath{-}\ensuremath{\frac12}, 0, \ensuremath{\frac12}, 1, 1\ensuremath{\frac12}. Only the origin changes; half-unit spacing and the underlying locations remain unchanged.
+
+The retained stack means the earlier stage \hyperref[def_327]{records} remain available alongside the current record. For clarity, write that record sequence as
+
+\phantomsection\label{EQ03}H\textsubscript{n} = ((W, A\textsubscript{0}), (W, A\textsubscript{1}), ..., (W, A\textsubscript{n}))~~EQ03
+
+The stack keeps the identity and each recorded address together. Reading zero locally leaves those earlier addresses intact. This is the information represented by the example; the notation specifies no storage mechanism or additional inherited relationships.
+
+\phantomsection\label{use_329}{}Keeping a stack is useful only if I can get the required information back. That is the recovery question. Theorem 6 states the test precisely: recover after carrying, and obtain the \hyperref[def_329]{inherited state}. An implementation must satisfy that test to claim \hyperref[def_303]{exact recovery}.
+
+\subsection{B. Definitions and retained state}\label{b.-definitions-and-retained-state}
+
+Set operations and indexed families use standard notation {[}\hyperref[ref-3]{3}, §§1.5, 1.8{]}. The \hyperref[def_327]{records} and admission rule below are definitions of the present model.
+
+The definitions below separate the number being classified, the \hyperref[def_327]{record} that identifies it, and the position assigned to an admitted comparison \hyperref[def_307]{event}.
+
+\subsubsection{b.1 Candidates and cancellation}\label{b.1-candidates-and-cancellation}
+
+Let N\textsubscript{0} denote the nonnegative integers:
+
+N\textsubscript{0} = \{0, 1, 2, \ldots\}
+
+A proper factorization means n = u \ensuremath{\times} v, where u and v are integers at least two. Define the \hyperref[def_304]{composite} set C and the surviving family S together:
+
+C = \{u \ensuremath{\times} v : u, v \ensuremath{\in} N\textsubscript{0}, u \ensuremath{\ge} 2, v \ensuremath{\ge} 2\}\\
+\phantomsection\label{EQ04}S = N\textsubscript{0} \ensuremath{\setminus} (\{0, 1\} \ensuremath{\cup} C)~~EQ04
+
+Thus S is the surviving \hyperref[def_302]{candidate} family. \hyperref[theorem-1]{Theorem 1} proves that S is exactly the \hyperref[def_323]{primes}; this equivalence is not needed as an assumption in its definition.
+
+\phantomsection\label{use_301}{}\hyperref[def_301]{Cancellation} excludes a \hyperref[def_302]{candidate} from this active family. It need not erase its retained \hyperref[def_327]{record}. Excluding the numerical candidates zero and one also does not remove zero and unit reference roles from the coordinate construction.
+
+\subsubsection{b.2 Records, parents and positions}\label{b.2-records-parents-and-positions}
+
+\phantomsection\label{use_314}{}A \hyperref[def_314]{label} identifies a number. A \hyperref[def_327]{record} keeps that label together with the information required to interpret its \hyperref[def_307]{event}. For each p\ensuremath{\in}S, the proposed placement model supplies a record containing p, \hyperref[def_321]{participant} identities, \hyperref[def_320]{parent} identity K\textsubscript{p}, endpoints a\textsubscript{p}\textless b\textsubscript{p}, event location x\textsubscript{p} and relevant history.
+
+The \hyperref[def_320]{parent} span is the segment between those endpoints. Its length is L\textsubscript{p}=b\textsubscript{p}\ensuremath{-}a\textsubscript{p}\textgreater0. All \hyperref[def_307]{event} locations belong to the declared affine X line. There is no independent Y component in this model\textquotesingle s location type; this is a model definition, not a reduction theorem for another system.
+
+Distinct labels may share a location. Equal endpoint values do not by themselves identify participants or their histories.
+
+\subsubsection{b.3 Relative readings, incidence and matching}\label{b.3-relative-readings-incidence-and-matching}
+
+For the same \hyperref[def_307]{event} and identified \hyperref[def_320]{parent}, define
+
+\phantomsection\label{EQ05}t\textsubscript{p} = (x\textsubscript{p} \ensuremath{-} a\textsubscript{p})/L\textsubscript{p}, u\textsubscript{p} = (b\textsubscript{p} \ensuremath{-} x\textsubscript{p})/L\textsubscript{p}~~EQ05
+
+These are directed \hyperref[def_320]{parent}-relative coordinates. For an \hyperref[def_307]{event} inside the parent segment, they are the fractions of the span traversed from its two endpoints. The positive length makes both expressions well-defined. If participants begin in different charts, a supplied relative-coordinate map must first identify the common event and parent being compared.
+
+\phantomsection\label{use_310}{}\hyperref[def_310]{Incidence} is the identity t\textsubscript{p}+u\textsubscript{p}=1, obtained directly from these definitions. \hyperref[def_317]{Matching} is the additional admission rule t\textsubscript{p}=u\textsubscript{p}. A matching \hyperref[def_327]{record} satisfies both equations and the location relation x\textsubscript{p}=a\textsubscript{p}+L\textsubscript{p} t\textsubscript{p}. \hyperref[theorem-2]{Theorem 2} derives its unique \hyperref[def_318]{midpoint} location.
+
+\phantomsection\label{use_334}{}The definitions do not derive \hyperref[def_317]{matching} from primality, from available perspectives, or from the equality of reference labels. The whole-family theorem explicitly requires a matching \hyperref[def_327]{record} for each \hyperref[def_334]{survivor}.
+
+\subsubsection{b.4 Retention and terminology}\label{b.4-retention-and-terminology}
+
+Here ``crease'' means the identified \hyperref[def_320]{parent} \hyperref[def_318]{midpoint}. ``\hyperref[def_321]{Projector}'' names a participant role in the source construction; the affine equations below represent a comparison and do not independently establish native projector behavior. ``Closure'' means that the declared conditions imply the stated conclusions throughout the admitted family.
+
+Retention means keeping enough information to recover the specified \hyperref[def_329]{inherited state}. \hyperref[theorem-6]{Theorem 6} states the \hyperref[def_303]{exact recovery} condition; storing a history \hyperref[def_314]{label} alone is not that condition.
+
+The revised terminology distinguishes perspective, connecting relation, comparison and reception. Perspective alone does not imply a receiver, reflection, doubled scale or new coordinate axis. Value, Perception and Action describe respectively the retained state, its admitted comparison and the committed operation; this usage introduces no physical timing schedule.
+
+\subsection{C. Prime Survivor Equivalence Theorem}\label{c.-prime-survivor-equivalence-theorem}\phantomsection\label{theorem-1}
+
+\phantomsection\label{use_337}{}Start with the \hyperref[def_337]{whole numbers}. Remove zero and one, then every number made by multiplying two whole numbers greater than one. Nine goes because three times three is nine; seven and two stay. Every \hyperref[def_323]{prime} survives, and every \hyperref[def_334]{survivor} is prime. The proof below establishes both directions.
+
+\clearpage\subsubsection{Statement and proof}\label{statement-and-proof}
+
+We use the standard definition of \hyperref[def_323]{prime} and \hyperref[def_304]{composite} integers {[}\hyperref[ref-1]{1}, Definition 1.1.3{]}.
+
+For n\ensuremath{\in}N\textsubscript{0}, n\ensuremath{\in}S if and only if n is \hyperref[def_323]{prime}.
+
+n \ensuremath{\in} S \ensuremath{\Leftrightarrow} n is \hyperref[def_323]{prime}
+
+Proof. Membership supplies n\ensuremath{\ge}2 and excludes every factorization n=uv with both factors at least two. Thus n has no proper divisor d with 2\ensuremath{\le}d\textless n: such a divisor would give n=dv and v\ensuremath{\ge}2. Conversely, if n is \hyperref[def_323]{prime}, n\ensuremath{\ge}2 and any such factorization would provide a proper divisor u, because v\ensuremath{\ge}2 forces u\textless n. Hence no proper factorization exists and n\ensuremath{\in}S. \ensuremath{\square}
+
+The statement classifies the whole family by the standard \hyperref[def_323]{prime}/\hyperref[def_304]{composite} distinction {[}\hyperref[ref-1]{1}, §1.1.1{]}. It supplies no \hyperref[def_318]{midpoint}-placement theorem.
+
+This selection classifies labels. It does not say that a geometric point labeled 9 cannot be placed at a \hyperref[def_318]{midpoint}.
+
+Figure 2 separates the surviving \hyperref[def_323]{prime} labels from the excluded labels. The diagram illustrates the selection rule; it does not supply placement.
+
+FIGURE 2
+
+\subsubsection{Separate the family from the exclusions}\label{separate-the-family-from-the-exclusions}
+
+{\centering\includegraphics[page=2,width=5.83333in,height=1.37731in]{EZPR_V9_Figures.pdf}\par}
+
+Circled labels link to their definitions. The upper line passes through \hyperref[def_323]{prime} positions; circle interiors keep numerals readable.
+
+Theorem 1. \hyperref[def_323]{Primes} remain on the upper row; excluded labels sit below. The aligned scale r(n) = n \ensuremath{-} 1 uses reference 1: its local reading is 0. This coordinate change does not change primality.
+
+\clearpage\subsection{D. Unique Matched Midpoint Theorem}\label{d.-unique-matched-midpoint-theorem}\phantomsection\label{theorem-2}
+
+The coordinate representation is an instance of affine and barycentric coordinates {[}\hyperref[ref-2]{2}, §§2.2, 2.6{]}. The equal-progress condition is imposed separately by this model.
+
+The quotient definitions imply \hyperref[def_310]{incidence}:
+
+\phantomsection\label{EQ06}t\textsubscript{p} + u\textsubscript{p} = 1~~EQ06
+
+\phantomsection\label{use_328}{}In this paper's declared model, the \hyperref[def_306]{EZPR} admission rule is equal \hyperref[def_328]{relative progress}:
+
+\phantomsection\label{EQ07}t\textsubscript{p} = u\textsubscript{p}~~EQ07
+
+\phantomsection\label{use_332}{}The first equation follows from a \hyperref[def_332]{shared parent} and \hyperref[def_307]{event}. The second specifies which event is admitted. Neither primality nor two available perspectives alone implies the second equation.
+
+The same relations can be expressed by inward parameterized rays
+
+\phantomsection\label{EQ08}E\textsubscript{p}(t) = a\textsubscript{p} + L\textsubscript{p} t, T\textsubscript{p}(u) = b\textsubscript{p} \ensuremath{-} L\textsubscript{p} u, t, u \ensuremath{\ge} 0~~EQ08
+
+Their \hyperref[def_310]{incidence} is equivalent to t+u=1. Their images overlap on the \hyperref[def_320]{parent} interval; unique placement arises only after \hyperref[def_317]{matching} is imposed. The parameters are coordinates, not elapsed time.
+
+Take a segment from zero to ten. Five is equally far from both ends; four is four units from one end and six from the other. The \hyperref[def_317]{matching} rule requires equal readings from the same \hyperref[def_307]{event} and \hyperref[def_320]{parent} span. Only the \hyperref[def_318]{midpoint} satisfies it. This proves the consequence of matching, not that primality itself creates matching.
+
+\subsubsection{Statement and proof}\label{statement-and-proof-1}
+
+For real endpoints a\textless b and real unknowns t,u,x, the \hyperref[def_310]{incidence}, \hyperref[def_317]{matching} and location equations
+
+\phantomsection\label{EQ09}t + u = 1, t = u, x = a + (b \ensuremath{-} a)t~~EQ09
+
+have exactly one solution: t=u=1/2 and x=(a+b)/2.
+
+t = u = \ensuremath{\frac12} ~ and ~ x = (a + b)/2
+
+Proof. Substituting u=t gives 2t=1, so t=u=1/2. The location equation then gives x=(a+b)/2. Conversely those values satisfy every equation, establishing existence as well as uniqueness. \ensuremath{\square}
+
+Take the surviving \hyperref[def_314]{label} 7 with \hyperref[def_320]{parent} endpoints 0 and 2. Its matched \hyperref[def_307]{event} has X=1 and normalized progress 1/2 from either side. The same label with parent endpoints 10 and 14 has X=12 and again normalized progress 1/2. The label and normalized relation persist; the global location changes with the parent.
+
+Figure 3 shows the \hyperref[def_317]{matching} \hyperref[def_307]{event} on its identified \hyperref[def_320]{parent} span. The extension beyond that span does not change which endpoints define the \hyperref[def_318]{midpoint}.
+
+FIGURE 3
+
+\subsubsection{Matching fixes the midpoint}\label{matching-fixes-the-midpoint}
+
+{\centering\includegraphics[page=3,width=5.83333in,height=1.2963in]{EZPR_V9_Figures.pdf}\par}
+
+t, u: fractions read from opposite ends. Dashed line: \hyperref[def_318]{midpoint} marker. Dot: \hyperref[def_307]{event}.
+
+Placement (Theorems 2--3). \hyperref[def_310]{Incidence} gives t + u = 1; the supplied \hyperref[def_317]{matching} rule t = u forces x = \ensuremath{\frac12} on the normalized \hyperref[def_320]{parent} {[}0,1{]}. The parent remains {[}0,1{]}; 1\ensuremath{\frac12} and 2 show the continuation beyond it.
+
+\subsection{E. Local Prime-Family Closure Theorem}\label{e.-local-prime-family-closure-theorem}\phantomsection\label{theorem-3}
+
+Combine the first two results: select the \hyperref[def_323]{prime} labels, then equip each with a \hyperref[def_317]{matching} \hyperref[def_327]{record}. Each \hyperref[def_307]{event} lies at its own \hyperref[def_320]{parent} \hyperref[def_318]{midpoint}. Several distinct primes can share a location without losing their identities. Different parent spans need not have the same midpoint.
+\hyperref[v9sets]{Q20} tests which bases a derivative measurement can distinguish.
+
+\subsubsection{Statement and proof}\label{statement-and-proof-2}
+
+Suppose every p\ensuremath{\in}S is equipped with real endpoints a\textsubscript{p}\textless b\textsubscript{p} and real readings t\textsubscript{p},u\textsubscript{p},x\textsubscript{p} satisfying t\textsubscript{p}+u\textsubscript{p}=1, t\textsubscript{p}=u\textsubscript{p} and x\textsubscript{p}=a\textsubscript{p}+(b\textsubscript{p}\ensuremath{-}a\textsubscript{p})t\textsubscript{p}. Every \hyperref[def_323]{prime} \hyperref[def_327]{record} then lies at its identified \hyperref[def_320]{parent}\textquotesingle s \hyperref[def_318]{midpoint}. No such record lies strictly to either side of that midpoint.
+
+\ensuremath{\forall}p \ensuremath{\in} S: ~ x\textsubscript{p} = (a\textsubscript{p} + b\textsubscript{p})/2
+
+Proof. \hyperref[theorem-1]{Theorem 1} identifies S with the \hyperref[def_323]{primes}. Apply \hyperref[theorem-2]{Theorem 2} to an arbitrary member. Either strict inequality contradicts the \hyperref[def_318]{midpoint} equality. Because the member was arbitrary, the conclusion holds universally without enumeration. \ensuremath{\square}
+
+Corollary --- \hyperref[def_332]{Shared parent}, common X.
+
+If all \hyperref[def_327]{records} have the same endpoints a,b, all matched locations equal (a+b)/2. More generally, equal \hyperref[def_320]{parent} midpoints suffice. Equal normalized progress alone is insufficient when the midpoints differ.
+
+\phantomsection\label{use_313}{}Define the normalized representation Z=\{(p,1/2):p\ensuremath{\in}S\}. \hyperref[def_324]{Projection} (p,1/2)\ensuremath{\mapsto}p is \hyperref[def_300]{bijective} onto S: its inverse is p\ensuremath{\mapsto}(p,1/2), and composing these maps in either order returns the starting element. Projection onto 1/2 alone is not \hyperref[def_313]{injective}: the distinct labels 2 and 3 already provide a counterexample. The coordinate tells us where; the retained \hyperref[def_327]{record} tells us what arrived. Losing the \hyperref[def_314]{label} is not a shortcut to remembering it.
+
+\subsection{F. Affine Preservation Theorem}\label{f.-affine-preservation-theorem}\phantomsection\label{theorem-4}
+
+Affine maps preserve affine combinations {[}\hyperref[ref-2]{2}, §2.7, Definition 2.6{]}. The \hyperref[def_318]{midpoint} case uses two weights, each equal to one-half; the proof below specializes that standard fact.
+
+Shift or uniformly rescale both endpoints and their \hyperref[def_307]{event} together. On a segment from zero to ten, the \hyperref[def_318]{midpoint} is five. Double all three coordinates and add three: the endpoints become three and twenty-three, and the midpoint becomes thirteen. The same relationship survives. A zero scale is excluded because it collapses the span; a negative scale reverses orientation.
+
+\subsubsection{Statement and proof}\label{statement-and-proof-3}
+
+For f(x)=\ensuremath{\alpha}x+\ensuremath{\beta} with \ensuremath{\alpha}\ensuremath{\ne}0, \hyperref[def_318]{midpoint} membership is preserved when the complete \hyperref[def_307]{event} and \hyperref[def_320]{parent} are transported together.
+
+x = (a + b)/2 \ensuremath{\Rightarrow} f(x) = (f(a) + f(b))/2
+
+Proof. If x=(a+b)/2, then f(x)=(f(a)+f(b))/2 by distribution. Also f(b)\ensuremath{-}f(a)=\ensuremath{\alpha}(b\ensuremath{-}a)\ensuremath{\ne}0, so the normalized comparison remains defined. Set a\ensuremath{\prime}=min(f(a),f(b)), b\ensuremath{\prime}=max(f(a),f(b)), and L\ensuremath{\prime}=b\ensuremath{\prime}\ensuremath{-}a\ensuremath{\prime}=\textbar \ensuremath{\alpha}\textbar L\textgreater0. Use t\ensuremath{\prime}=(f(x)\ensuremath{-}a\ensuremath{\prime})/L\ensuremath{\prime} and u\ensuremath{\prime}=(b\ensuremath{\prime}\ensuremath{-}f(x))/L\ensuremath{\prime}. When \ensuremath{\alpha}\textless0 the endpoint order reverses, so t\ensuremath{\prime}=u and u\ensuremath{\prime}=t; when \ensuremath{\alpha}\textgreater0, t\ensuremath{\prime}=t and u\ensuremath{\prime}=u. Thus \hyperref[def_317]{matching} is preserved in either case. \hyperref[def_321]{Participant} identities remain in their \hyperref[def_327]{records} independently of endpoint order. \ensuremath{\square}
+
+\subsection{G. Recursive Preservation Theorem}\label{g.-recursive-preservation-theorem}\phantomsection\label{theorem-5}
+
+\phantomsection\label{use_311}{}The proof uses ordinary mathematical \hyperref[def_311]{induction} {[}\hyperref[ref-3]{3}, §10.1{]} and the definition of an indexed union {[}\hyperref[ref-3]{3}, §1.8{]}.
+
+Start with \hyperref[def_317]{matching} \hyperref[def_327]{records}. At each next stage, preserve the inherited matches and require every new record to match. Every resulting stage then satisfies the rule. Any record in the union entered at some finite stage, so it satisfies the rule too. This does not establish that every \hyperref[def_323]{prime} eventually enters.
+
+\subsubsection{Statement and proof}\label{statement-and-proof-4}
+
+Let G\textsubscript{0} consist of matched events. Suppose each G\textsubscript{n+1} consists of inherited events whose \hyperref[def_320]{parent}-relative \hyperref[def_317]{matching} is preserved and new events satisfying \hyperref[def_310]{incidence}, matching and location. Then all events at every finite stage match.
+
+\ensuremath{\forall}n \ensuremath{\in} N\textsubscript{0}, \ensuremath{\forall}q \ensuremath{\in} G\textsubscript{n}: q satisfies \hyperref[def_317]{matching}
+
+Proof. The base is given. At the successor stage, inherited events match by preservation and new events by \hyperref[theorem-2]{Theorem 2}. \hyperref[def_311]{Induction} completes the proof. Every member of the union of finite stages also matches because it belongs to some stage. \ensuremath{\square}
+
+Every \hyperref[def_327]{record} that enters stays matched under these rules. To claim every \hyperref[def_323]{prime} is represented, I must also show that each prime enters. \hyperref[def_311]{Induction} keeps the records in order; it does not fill the guest list.
+
+\subsection{H. Recoverable Carry is Injective Theorem}\label{h.-recoverable-carry-is-injective-theorem}\phantomsection\label{theorem-6}
+
+The argument uses function composition and injectivity {[}\hyperref[ref-3]{3}, §§12.2, 12.4--12.5{]}. \hyperref[def_303]{Exact recovery} is the left-inverse condition; the proof below derives injectivity directly.
+
+If carrying could turn two different inherited states into the same encoded state, one recovery operation would have to return two different originals from that same input. \hyperref[def_303]{Exact recovery} rules this out: identical encodings must have identical originals. New experience may still be added alongside the inherited component.
+
+\subsubsection{Statement and proof}\label{statement-and-proof-5}
+
+Let H\textsubscript{set} be the admitted inherited states and B\textsubscript{set} the encoded states. If functions K:H\textsubscript{set}\ensuremath{\to}B\textsubscript{set} and R:K(H\textsubscript{set})\ensuremath{\to}H\textsubscript{set} satisfy R(K(H))=H for every H\ensuremath{\in}H\textsubscript{set}, then K is \hyperref[def_313]{injective}.
+
+R \ensuremath{\circ} K = id \ensuremath{\Rightarrow} K is \hyperref[def_313]{injective}
+
+Proof. K(H)=K(J) implies H=R(K(H))=R(K(J))=J. \ensuremath{\square}
+
+An enlarged successor can contain additional experience. The identity applies to its recoverable inherited component, not to equality of the entire enlarged state. Historical admission and current read validity also remain distinct.
+
+\subsubsection{h.1 Worked example --- Keep the same record}\label{h.1-worked-example-keep-the-same-record}
+
+Start with seven and keep nine beside it as a control. Nine is excluded because 9=3\textperiodcentered{}3. Seven survives. This selects the \hyperref[def_314]{label}; it has not yet placed an \hyperref[def_307]{event}.
+
+Give seven an identified \hyperref[def_320]{parent} P with endpoints 0 and 10. Its readings are t=x/10 and u=(10\ensuremath{-}x)/10. Require \hyperref[def_317]{matching} t=u. Solving gives x=5 and t=u=1/2. The parent and matching rule are supplied; the \hyperref[def_318]{midpoint} is calculated.
+
+Keep the \hyperref[def_327]{record} Q\textsubscript{0}=(\hyperref[def_314]{label} 7, \hyperref[def_320]{parent} P, endpoints (0,10), location 5). Its \hyperref[def_321]{participant} identities are retained as additional fixed fields. Another \hyperref[def_323]{prime} can occupy the same location without replacing label 7. Nine's exclusion is arithmetic: nothing prevents an unrelated geometric point labeled nine from sitting at five.
+
+Now apply f(x)=2x+3 to the entire \hyperref[def_320]{parent} and \hyperref[def_307]{event}. The new endpoints are 3 and 23; the event is at 13. The two relative readings are (13\ensuremath{-}3)/20=1/2 and (23\ensuremath{-}13)/20=1/2. Retain Q\textsubscript{0} and the transformation alongside the new \hyperref[def_327]{record} Q\textsubscript{1}. The ordered history is H\textsubscript{1}=(Q\textsubscript{0},Q\textsubscript{1}). We changed the address, not the \hyperref[def_314]{label}.
+
+Figure 4 follows the same \hyperref[def_314]{label} through four deliveries. Each new \hyperref[def_327]{record} changes the \hyperref[def_320]{parent} and \hyperref[def_307]{event} addresses while retaining the earlier records.
+
+FIGURE 4
+
+\subsubsection{Delivery mechanics through \texorpdfstring{Q\ensuremath{{}_3}}{Q3}}\label{delivery-mechanics-through-qux2083}
+
+{\centering\includegraphics[page=4,width=5.83333in,height=1.37731in]{EZPR_V9_Figures.pdf}\par}
+
+Q\ensuremath{{}_0}--Q\ensuremath{{}_3}: successive \hyperref[def_327]{records}. Dots: \hyperref[def_307]{event} locations. Each span uses its own display scale.
+
+Theorems 4--5. Apply x \ensuremath{\mapsto} 2x + 3 at each step to both endpoints and the \hyperref[def_307]{event}. Midpoints read 5, 13, 29, 61; every event remains halfway within its own \hyperref[def_320]{parent}. \hyperref[def_314]{Label} 7 is retained throughout.
+
+The relative-address formula reads this change locally: r\textsubscript{0}(x)=x\ensuremath{-}5 and r\textsubscript{1}(x)=x\ensuremath{-}13. Each \hyperref[def_307]{event} reads zero at its own address. The retained stack keeps both addresses and their \hyperref[def_320]{parent} \hyperref[def_327]{records}. Local zero is not the \hyperref[def_318]{midpoint} fraction: zero describes recentering at the event, while one-half describes progress through the parent.
+
+For successive stages, repeatedly apply the same affine transformation to the preceding \hyperref[def_320]{parent} and \hyperref[def_307]{event}, retaining the earlier \hyperref[def_327]{records}. \hyperref[theorem-4]{Theorem 4} preserves \hyperref[def_317]{matching} at each step; \hyperref[theorem-5]{Theorem 5} therefore preserves it at every finite stage. This example follows seven throughout. It does not claim to generate every \hyperref[def_323]{prime}.
+
+Finally, make recovery explicit for this illustrative \hyperref[def_327]{record} scheme. Carry an inherited stack H with new experience e by K(H)=(H,e), choosing e as a fixed or specified function of H. Define R(H,e)=H. Then R(K(H))=H exactly. This simple retained-pair encoding witnesses \hyperref[theorem-6]{Theorem 6}; it is not a claim that a native implementation uses this storage format.
+
+That is the complete example: select the \hyperref[def_314]{label}, supply the comparison rule, calculate its place, move the whole \hyperref[def_320]{parent}, retain the earlier \hyperref[def_327]{records} and recover them. Each operation has a stated job. None borrows a conclusion from the next one.
+
+\subsection{I. Common-frame prime crease}\label{i.-common-frame-prime-crease}
+
+\phantomsection\label{use_298}{}Theorems 1--3 establish \hyperref[def_323]{prime} admission and \hyperref[def_320]{parent}-normalized placement. Theorems 4--6 preserve the construction under \hyperref[def_298]{affine transport}, recursive admission, and \hyperref[def_303]{exact recovery}. I now fix a common \hyperref[def_308]{frame} so that the parent \hyperref[def_318]{midpoint} can serve as the reference for the zeta readout.
+
+\textbf{Worked \hyperref[def_327]{record}.} Admit \hyperref[def_323]{prime} \hyperref[def_314]{label} 2 in the unit \hyperref[def_320]{parent}. The \hyperref[def_307]{event} reads one-half from either end. The record still says 2 after it takes the turn. A second parent could have a different absolute \hyperref[def_318]{midpoint} even though its \hyperref[def_328]{normalized reading} is also one-half. A common crease uses a common \hyperref[def_308]{chart} and coincident parent midpoints in that chart. {[}12{]}
+
+{\centering\includegraphics[page=5,width=5.83333in,height=1.55556in]{EZPR_V9_Figures.pdf}\par}
+
+\phantomsection\label{use_299}{}Figure 5. The unit reference dyad and the positive \hyperref[def_299]{bent path}. The unused half of the reference segment remains visible in gray.
+
+\clearpage\textbf{Theorem 7 (The turned leg and its \hyperref[def_299]{signed chart}).} In the common Euclidean unit \hyperref[def_308]{frame} the reference endpoints are 0 and 1. Their perpendicular bisector is \(X = 1/2\). Put \(C(Y) = 1/2 + iY\) for all real \(Y\). Define \(B(t) = t\) for \(0 \leq t < 1/2\) and \(B(t) = C(t - 1/2)\) for \(t \geq 1/2\).
+
+\textbf{Proof.} A point on the perpendicular bisector is equally distant from the unit endpoints. Equating squared distances gives
+
+X\ensuremath{{}^2} + Y\ensuremath{{}^2} = (1 \ensuremath{-} X)\ensuremath{{}^2} + Y\ensuremath{{}^2} \ensuremath{\Leftrightarrow} X = \ensuremath{\frac12}
+
+Both legs meet at \(B(1/2) = C(0)\). On the turned leg \(B(1/2 + Y) = C(Y)\) for \(Y \geq 0\). The \hyperref[def_299]{signed chart} also permits negative heights. Its inverse is the imaginary part. On the path, the distance parameter is \(X\) before the turn and \(1/2 + Y\) after it. {[}13, 17{]}
+
+\subsection{J. Exact critical-line readout}\label{j.-exact-critical-line-readout}
+
+\textbf{Theorem 8 (Exact zero readout).} Put \(F(Y) = \zeta\left( C(Y) \right)\). Its zeros correspond bijectively to the zeta zeros on the crease, with their original positions and multiplicities.
+
+\textbf{Proof.} Each \hyperref[def_323]{prime} contributes \(p^{- X}e^{- iY\log p}\) at \(s = X + iY\). For \(X > 1\), the Euler product of \(\left( 1 - p^{- s} \right)^{- 1}\) equals \(\zeta(s)\). Evaluate its analytic continuation on the crease. Then \(F(Y) = 0\) exactly when \(C(Y)\) is a crease zero, and \(Y = \Im C(Y)\) is the unique inverse. At a zero \(\rho = C\left( Y_{0} \right)\) of order \(m\), write \(\zeta(s) = (s - \rho)^{m}g(s)\) locally with \(g(\rho) \neq 0\). In the holomorphic extension in \(Y\),
+
+{\centering\includegraphics[page=6,width=3.0125in,height=0.20833in]{EZPR_V9_Figures.pdf}\par}
+
+The cofactor is nonzero at \(Y_{0}\), so the order is unchanged. This is \hyperref[def_316]{local closure} for the entire signed crease. {[}13, 17{]} See {[}4, §§25.2 and 27.4{]} for the Euler product and continuation.
+
+\clearpage\subsection{K. Prime-power transform and pole recovery}\label{k.-prime-power-transform-and-pole-recovery}
+
+\textbf{Theorem 9 (Original zero recovery).} In the open critical strip, the poles of the continued aggregate \hyperref[def_323]{prime}-power transform are precisely the nontrivial zeta zeros. Each pole is simple and its residue equals minus the zero's multiplicity.
+\hyperref[v9zero]{Q21} tests the alternatives at the same original zero.
+
+\textbf{Proof.} For \(\Re s > 1\), logarithmic differentiation of the absolutely convergent Euler product gives
+
+{\centering\includegraphics[page=7,width=3.3875in,height=0.47083in]{EZPR_V9_Figures.pdf}\par}
+
+The quotient supplies meromorphic continuation. Let \ensuremath{\rho} be an arbitrary zero in the open critical strip. Zeta is holomorphic there and is not identically zero: its continuation is analytic on the connected domain \ensuremath{\mathbb{C}} \ensuremath{\setminus} \{1\} and \ensuremath{\zeta}(2) \ensuremath{\ne} 0. The identity theorem therefore makes \ensuremath{\rho} an isolated zero of finite order m \ensuremath{\ge} 1. The local order-of-vanishing theorem gives \ensuremath{\zeta}(s) = (s \ensuremath{-} \ensuremath{\rho})\ensuremath{{}^m} g(s), with g holomorphic and g(\ensuremath{\rho}) \ensuremath{\ne} 0. Shrink the neighborhood so g stays nonzero. Differentiation yields D(s) = \ensuremath{-}m/(s \ensuremath{-} \ensuremath{\rho}) \ensuremath{-} g\ensuremath{\prime}(s)/g(s). The second term is holomorphic. At every nonzero point in the strip, the quotient is holomorphic. Thus the poles recover precisely the original zeros, and their negative residues recover multiplicities. This argument applies to arbitrary strip zeros, independently of their real coordinates. {[}4, 17{]}
+
+\phantomsection\label{use_326}{}For each original zero \(\rho\), retain its height \(Y = \Im\rho\) and its \hyperref[def_326]{real offset} \(d = \Re\rho - 1/2\). The crease point at the same height is \(C(Y) = 1/2 + iY\). Subtracting gives \(\rho - C(Y) = d\), and adding the offset back recovers \(C(Y) + d = \rho\).
+
+{\centering\includegraphics[page=8,width=6.35in,height=2.49093in]{EZPR_V9_Figures.pdf}\par}
+
+Figure 6. The original point and the crease point at the same height. The full address retains d; the Y-only return equals the original point exactly when d = 0. The diagram is schematic and asserts no off-line zeta zero.
+
+\textbf{Corollary (Full-strip equivalence).} \hyperref[def_303]{Exact recovery} by \(Y\) alone for every original nontrivial zero is equivalent to \(\Re\rho = 1/2\) for every such zero.
+
+\textbf{Proof.} For an arbitrary zero the difference between the two returns is \(\rho - C(\Im\rho) = d\). Thus the returns agree exactly when \(d = 0\). Quantify over the full family. The statement proves the equivalence. The universal assertion is open in the proof \hyperref[def_327]{record}. {[}15, 17{]}
+
+\subsection{L. Certified placement in a bounded rectangle}\label{l.-certified-placement-in-a-bounded-rectangle}
+
+Proposition (Placement under the reported contour guarantees). Let U be the rectangle 0.495 \ensuremath{\le} X \ensuremath{\le} 0.505, 14.1297 \ensuremath{\le} Y \ensuremath{\le} 14.1397. Assume the reported 128 rational boundary enclosures rigorously exclude zero and establish winding number one. Zeta is holomorphic throughout U, so the argument principle counts one zero with total multiplicity one. That zero is simple. The rectangle is invariant under J(s) = 1 \ensuremath{-} conjugate(s), and the functional equation and conjugation symmetry preserve strip zeros under J. The image of the unique zero must be that same zero. Thus \ensuremath{\rho} = J(\ensuremath{\rho}), and Re \ensuremath{\rho} = \ensuremath{\frac12}. The conclusion depends on the stated contour guarantees. {[}4, §§25.4 and 25.10; 18{]}
+
+Replay on 7 November 2026. The included certificate reproduced all 128 boundary image disks exactly in the retained arithmetic implementation. The separate exact geometry verifier passed with winding number one. The bounded conclusion uses the reviewed analytic enclosure bounds and argument principle. This is a replay of the same implementation, not a new independent enclosure implementation. The certificate, verifier, portable launcher and saved result accompany this paper. {[}16{]}
+
+Reported finite controls. The November 3 \hyperref[def_327]{record} reports 290 finite control passes and a residual of approximately 1.826 \ensuremath{\times} \(10^{-12}\) near \ensuremath{\frac12} + 14.134725141737i. These are historical reported observations. A small residual alone does not prove a zero; the bounded zero count follows from the stated contour guarantees. {[}16{]}
+
+\subsection{M. Summary of results}\label{m.-summary-of-results}
+
+The construction has three jobs: select the numbers, place their events and preserve the \hyperref[def_327]{records}. Each theorem settles one part of that work.
+
+\textbf{Selection.} Removing zero, one and proper products leaves exactly the \hyperref[def_323]{primes} (Section C).
+
+\textbf{Placement.} When two readings of the same \hyperref[def_307]{event} use the same \hyperref[def_320]{parent} span and satisfy the \hyperref[def_317]{matching} rule, the event is uniquely at that span's \hyperref[def_318]{midpoint} (Section D). Applying this result to each supplied matching \hyperref[def_327]{record} gives local \hyperref[def_323]{prime}-family closure (Section E). Selection alone does not supply matching.
+
+\textbf{Preservation.} A common affine change preserves \hyperref[def_318]{midpoint} placement (Section F). Valid initial \hyperref[def_327]{records} and a validity-preserving recursion preserve it at every finite stage (Section G). \hyperref[def_303]{Exact recovery} makes the carry map \hyperref[def_313]{injective} on inherited states (Section H).
+
+Together, Theorems 1--6 close the declared \hyperref[def_306]{EZPR} model under its admission and preservation premises. The common \hyperref[def_308]{frame} identifies its crease at one-half (Section I). The exact readout preserves crease zeros and multiplicities (Section J). The \hyperref[def_323]{prime}-power transform recovers all original strip zeros at their original positions (Section K). Section L derives bounded placement from the reported contour guarantees and states their reproduction dependency. Full-strip recovery from Y alone remains equivalent to universal placement.
+
+\subsection{N. Discussion and conclusion}\label{n.-discussion-and-conclusion}
+
+Two comparisons place this result in the wider literature. Lagarias proves that a sequence of inequalities involving harmonic numbers and sums of divisors is equivalent to the \hyperref[def_330]{Riemann hypothesis} {[}\hyperref[ref-9]{9}, Theorem 1.1{]}. This demonstrates that a formulation using integers can address the hypothesis, provided the equivalence itself is proved. \hyperref[def_306]{EZPR}'s classification and \hyperref[def_318]{midpoint} theorems do not yet supply such an equivalence.
+
+Platt and Trudgian rigorously verify the location of zeta zeros up to height 3 \ensuremath{\times} 10\textsuperscript{12}, using interval arithmetic {[}\hyperref[ref-10]{10}{]}. Their result concerns a bounded region of the \hyperref[def_330]{zeta function}. Here, universal quantification covers every admitted \hyperref[def_306]{EZPR} \hyperref[def_327]{record}, but the objects quantified over are model records. A large verified region, an entire defined family, and an equivalence with the zeta-zero problem are distinct mathematical achievements.
+
+What did the construction deliver? \hyperref[def_301]{Cancellation} leaves exactly the \hyperref[def_323]{primes}. \hyperref[def_317]{Matching} puts each admitted \hyperref[def_307]{event} halfway along its own \hyperref[def_320]{parent}. When \hyperref[def_327]{records} share a parent, they share that location. Their identities stay with them.
+
+Now move it. Shift the whole \hyperref[def_320]{parent} or change its scale, and the \hyperref[def_307]{event} stays halfway. Carry the \hyperref[def_327]{records} through another \hyperref[def_309]{generation} under the preservation rules, and the match survives. \hyperref[def_303]{Exact recovery} answers the last question: can I get the inherited information back? If I can, two different inherited states cannot have been merged along the way.
+
+That is \hyperref[def_316]{local closure} in \hyperref[def_306]{EZPR}. I supply equal-progress \hyperref[def_317]{matching} as a construction rule; the \hyperref[def_318]{midpoint} follows from it, \hyperref[def_310]{incidence} and location. Primality determines the family. Matching determines placement. The companion README traces the relationship to the earlier research constructions.
+
+The native constructor must still supply the declared \hyperref[def_317]{matching} \hyperref[def_327]{records}. For the zeta zeros, Section K gives a full address consisting of the height and the \hyperref[def_326]{real offset}. Recovering every original zero from the height alone is equivalent to proving that each offset vanishes. Section L establishes this placement for the zero inside the certified rectangle.
+
+Return to the opening line. The value is the same. Its address is different. We can now say exactly what survives that change: identity, matched placement under the stated rules, and inherited information when recovery is exact. The \hyperref[def_327]{record} has moved. We can still account for what arrived.
+
+\subsection{O. Methodological note}\label{o.-methodological-note}
+
+I supplied the construction, terminology corrections and research direction. AI assistance helped organize formal statements, proofs, source reconciliation and the \hyperref[def_315]{Lean} artifact. Source declarations, machine-checked consequences and open correspondence obligations are distinguished throughout. My writing preferences guide the explanation; the proofs carry the mathematical claims.
+
+\clearpage\setlength{\parskip}{7pt}\subsection{P. Cross-examination and disproof tests}\label{p.-cross-examination-and-disproof-tests}
+
+\subsubsection{p.1 Proof cross-examination}\label{p.1-proof-cross-examination}
+
+The questions belong to the proof \hyperref[def_327]{record}. Some are tests of the coordinate model. Others check the analytic return. I keep their answers with the step they challenged.
+
+\subsubsection{q.1 Which labels survive?}\label{q.1-which-labels-survive}
+
+\begin{itemize}
+\tightlist
+\item
+  The surviving labels are exactly the \hyperref[def_323]{primes}. Excluding zero, one, and every product of two integers at least two removes precisely the nonprime candidates. {[}Theorem 1, ref. 12{]}
+\end{itemize}
+
+\subsubsection{q.2 Where does a matched prime dyad sit on X?}\label{q.2-where-does-a-matched-prime-dyad-sit-on-x}
+
+\begin{itemize}
+\tightlist
+\item
+  Within its own \hyperref[def_320]{parent} span, the matched \hyperref[def_307]{event} sits halfway between the endpoints. Its normalized coordinate is \ensuremath{\frac12}.
+\item
+  The absolute coordinate is also \ensuremath{\frac12} when the \hyperref[def_320]{parent} \hyperref[def_318]{midpoint} is \ensuremath{\frac12} in the shared X \hyperref[def_308]{chart}. {[}Theorems 2 and 7, ref. 12{]}
+\end{itemize}
+
+\subsubsection{q.3 What fixes the bend and its direction?}\label{q.3-what-fixes-the-bend-and-its-direction}
+
+\begin{itemize}
+\tightlist
+\item
+  In the unit \hyperref[def_308]{frame}, the points equally distant from 0 and 1 form the perpendicular bisector X = \ensuremath{\frac12}. The turned leg follows that line. {[}Theorem 7{]}
+\end{itemize}
+
+\subsubsection{q.4 Where is the shared vertex?}\label{q.4-where-is-the-shared-vertex}
+
+\begin{itemize}
+\tightlist
+\item
+  The vertex is the same point in both descriptions. Its coordinate on the unit X segment is \ensuremath{\frac12}. Its signed Y coordinate is 0. {[}Theorem 7{]}
+\end{itemize}
+
+\subsubsection{q.5 Does the join make a grid or add a free coordinate?}\label{q.5-does-the-join-make-a-grid-or-add-a-free-coordinate}
+
+\begin{itemize}
+\tightlist
+\item
+  One distance parameter follows the path from the X leg through the bend and along the turned leg. Once on the turned leg, only Y varies. {[}Theorem 7{]}
+\end{itemize}
+
+\subsubsection{q.6 Can a returned Y-line zero be placed elsewhere?}\label{q.6-can-a-returned-y-line-zero-be-placed-elsewhere}
+
+\begin{itemize}
+\tightlist
+\item
+  Each zero returned by the Y readout maps to exactly one point, \ensuremath{\frac12} + iY. On Y \ensuremath{\ge} 0, the positive \hyperref[def_299]{bent path} returns the same point as the signed chart. {[}Theorems 7--8{]}
+\end{itemize}
+
+\subsubsection{q.7 Can the crease readout lose, displace, or miscount a crease zero?}\label{q.7-can-the-crease-readout-lose-displace-or-miscount-a-crease-zero}
+
+\begin{itemize}
+\tightlist
+\item
+  Taking the imaginary part of the returned point recovers its Y address.
+\item
+  The affine substitution contributes a nonzero factor to the local zero expansion, so the order of vanishing stays the same. {[}Theorem 8{]}
+\end{itemize}
+
+\subsubsection{q.8 Do the prime modes share Y?}\label{q.8-do-the-prime-modes-share-y}
+
+\begin{itemize}
+\tightlist
+\item
+  Yes. Every \hyperref[def_323]{prime} uses the same height Y. The factor exp(\ensuremath{-}iY log p) gives each prime its own phase rate log p.~{[}Theorem 8{]}
+\end{itemize}
+
+\subsubsection{q.9 Does the prime spectrum reproduce classical zeta there?}\label{q.9-does-the-prime-spectrum-reproduce-classical-zeta-there}
+
+\begin{itemize}
+\tightlist
+\item
+  The Euler product equals \ensuremath{\zeta}(s) where Re s \textgreater{} 1. Continue that function analytically, then evaluate it at \ensuremath{\frac12} + iY. {[}Theorem 8, ref. 4{]}
+\end{itemize}
+
+\subsubsection{q.10 Does the aggregate recover original zeros and their multiplicities?}\label{q.10-does-the-aggregate-recover-original-zeros-and-their-multiplicities}
+
+\begin{itemize}
+\tightlist
+\item
+  In the open critical strip, the continued transform has a pole at each original nontrivial zero and nowhere else.
+\item
+  The pole location gives the original zero. The negative of its residue gives the zero's multiplicity. {[}Theorem 9{]}
+\end{itemize}
+
+\subsubsection{q.11 Does infinite addressing reach all original nontrivial zeros?}\label{q.11-does-infinite-addressing-reach-all-original-nontrivial-zeros}
+
+\begin{itemize}
+\tightlist
+\item
+  Yes. The full address stores the height Y and the \hyperref[def_326]{real offset} d.~Adding d to the crease point at height Y recovers the original zero. {[}Theorem 9 and Section K{]}
+\end{itemize}
+
+\subsubsection{q.12 What does the offset measure, and where does the comparison cancel?}\label{q.12-what-does-the-offset-measure-and-where-does-the-comparison-cancel}
+
+\begin{itemize}
+\tightlist
+\item
+  The offset d is the signed difference between the original real coordinate and \ensuremath{\frac12}. Compare both points at the same Y.
+\item
+  The comparison gives zero precisely when the original point is already on the crease. {[}Section K, ref. 15{]}
+\end{itemize}
+
+\subsubsection{q.13 What does the same-height comparison retain?}\label{q.13-what-does-the-same-height-comparison-retain}
+
+\begin{itemize}
+\tightlist
+\item
+  The height \(Y\) identifies the crease point. The offset \(d\) retains the real displacement needed to recover the original zero. {[}Section K{]}
+\end{itemize}
+
+\subsubsection{q.14 Can rotation of the whole output create a zero?}\label{q.14-can-rotation-of-the-whole-output-create-a-zero}
+
+\begin{itemize}
+\tightlist
+\item
+  No.~Multiplying the output by a unit complex phase leaves its magnitude unchanged, so a nonzero value stays nonzero. {[}t.5{]}
+\end{itemize}
+
+\subsubsection{q.15 Does signed mirror balance certify each address?}\label{q.15-does-signed-mirror-balance-certify-each-address}
+
+\begin{itemize}
+\tightlist
+\item
+  No.~Two opposite offsets can sum to zero while each is nonzero. A signed sum alone cannot establish placement at each address. {[}t.6{]}
+\end{itemize}
+
+\subsubsection{q.16 What did the contour prove, and what checks passed?}\label{q.16-what-did-the-contour-prove-and-what-checks-passed}
+
+\begin{itemize}
+\tightlist
+\item
+  Under the reviewed contour guarantees, the argument principle counts exactly one simple zero in the specified rectangle. Reflection symmetry puts it at X = \ensuremath{\frac12}. The certificate and executable verifier are included in the publication packet. {[}Section L, ref. 16{]}
+\item
+  The 7 November replay reproduced all 128 boundary image disks exactly; separate geometry verification gave winding one. The 290 finite control passes belong to the historical \hyperref[def_327]{record} and were not rerun. Neither count is a universal RH conclusion. {[}Section L, ref. 16{]}
+\end{itemize}
+
+\clearpage\subsubsection{q.17 Is counting poles and line zeros at every height a new objection?}\label{q.17-is-counting-poles-and-line-zeros-at-every-height-a-new-objection}
+
+\begin{itemize}
+\tightlist
+\item
+  \phantomsection\label{use_333}{}With the same \hyperref[def_333]{signed height window} and multiplicities, every crease zero is already included in the full count.
+\item
+  \phantomsection\label{use_319}{}Equality at every cutoff would exclude any extra \hyperref[def_319]{off-crease} zero. This is the counting form of the same full-family condition. {[}t.8{]}
+\end{itemize}
+
+\subsubsection{q.18 What does the readout establish outside its domain?}\label{q.18-what-does-the-readout-establish-outside-its-domain}
+
+\begin{itemize}
+\tightlist
+\item
+  The readout identifies every zeta zero on its own crease. The full transform separately recovers each original zero's height and offset.
+\item
+  Recovery from Y alone agrees with full recovery exactly when the offset vanishes at that address. {[}Theorems 8--9 and Section K{]}
+\end{itemize}
+
+\subsubsection{q.19 Can I derive matching at the original address?}\label{v9match}
+The parent is the unit interval. I leave the event at $X$ and compare its two readings $X$ and $1-X$. I do not move the event to the center. With $Y$ held fixed set $H_Y(X)=\operatorname{Re}\zeta(X+iY)$.
+
+\textbf{Theorem P1 (bounded matching).} For $0\le X\le1$ and $14\le Y\le15$,
+\[
+ |H_Y(X)-H_Y(1-X)|\ge \tfrac25 |2X-1|.
+\]
+Every nontrivial zeta zero in this band has equal readings and is simple.
+
+\textbf{Proof.} The enclosure in \hyperref[v9cert]{the calculation below} gives $H'_Y(X)>2/5$. Apply the mean value theorem between the two original positions. At a zeta zero the functional equation and conjugation supply a zero at the reflected position at the same height. Both signals vanish, forcing $X=1-X$. The slope excludes a multiple zero. This argument uses ordinary zeta and is independent of how I label the primes. \hfill$\square$
+
+\clearpage
+\subsubsection{q.20 Can the readers tell which bases contributed?}\label{v9sets}
+I let every integer from 2 through 11 compete, composites included. Each selection $S$ contributes by the same rule. For a general cutoff $M$ write
+\[
+ v_j(n)=\#\{k\ge1:j^k\mid n\},\quad
+ w_S(n)=\sum_{j\in S}v_j(n)\log j,\quad
+ a_S(n)=w_S(n)/\log n .
+\]
+For $S\subseteq\{2,\ldots,M\}$, define the candidate function and the reading
+\begin{align*}
+ F_S(s)&=\zeta(s)+\sum_{n=2}^{M}(a_S(n)-1)n^{-s},\\
+ C_S(Y)&=F'_S(iY)-F'_S(1+iY).
+\end{align*}
+The two readers report one complex difference at a known height. Each candidate keeps the same analytically continued tail. The finite correction is well defined in the strip.
+
+Write $P$ for the prime subset through $M$. Unique factorization gives $w_P(n)=\log n$ and $F_P=\zeta$. At the smallest base where two selections differ, smaller bases contribute equally and larger bases cannot divide it. Its coefficient changes by exactly one. For example, adding 4 to $P$ at cutoff 11 adds $4^{-s}+\frac23\,8^{-s}$. Could other changes conceal it after subtraction?
+
+\textbf{Theorem P2 (uniform recovery).} At $M=11$ and every $Y\in[14,15]$,
+\[
+ S\ne P\quad\Longrightarrow\quad |C_S(Y)-C_P(Y)|>1/30 .
+\]
+\textbf{Computer-assisted proof.} Subtract the derivatives. The common tail drops out. Up to sign the remaining sum is
+\[
+ \sum_{n=2}^{11}(w_S(n)-\log n)(1-1/n)e^{-iY\log n}.
+\]
+Test $\prod_{j\in S}j^{v_j(n)}=n$ in integers to omit exactly zero coefficients. Only $\{2,3,5,7,11\}$ passes all ten equations. For each other mask the interval procedure below gives squared modulus greater than $1/900$ throughout the band. \hfill$\square$
+
+\textbf{Tolerance.} If the observation lies within $1/60$ of the exact zeta contrast, every rival lies farther away by the triangle inequality. With approximate contrasts the combined observation and comparison error must be less than $1/60$. The bound separates $P$ from each rival. It need not separate rivals from one another.
+
+\clearpage
+\subsubsection{q.21 Which selections share the original zero?}\label{v9zero}
+\textbf{Theorem P3 (same-zero test).} There is exactly one nontrivial zeta zero $\rho$ with $14\le\operatorname{Im}\rho\le15$. At cutoff 11, $|F_S(\rho)|>1/100$ for every $S\ne P$.
+
+\textbf{Proof.} P1 puts every such zero on the center. Along that center,
+$\partial_Y\operatorname{Im}\zeta(1/2+iY)=\operatorname{Re}\zeta'(1/2+iY)>2/5$,
+so at most one height works. Section L supplies existence under its contour guarantees. Here is a separate existence check. Set $I=[0.49,0.51]$ and $J=[14.125,14.145]$. Each row gives a strict sign and a lower bound on absolute value.
+
+\begin{center}\small
+\begin{tabular}{@{}llrr@{}}
+\rowcolor{mist} Reading & Range & Sign & Margin\\
+$H_Y(0.49)$ & $Y\in J$ & $-$ & 0.001679\\
+$H_Y(0.51)$ & $Y\in J$ & $+$ & 0.001829\\
+$\operatorname{Im}\zeta(X+14.125i)$ & $X\in I$ & $-$ & 0.000832\\
+$\operatorname{Im}\zeta(X+14.145i)$ & $X\in I$ & $+$ & 0.001178
+\end{tabular}
+\end{center}
+For each $Y\in J$ the first two signs and strict increase give one real-signal root in $I$. The implicit function theorem makes it continuous in $Y$. The imaginary part along that root changes sign by the last two rows. Both components therefore vanish together.
+
+At this zero the zeta term drops out of $F_S$. The second mask test bounds
+\[
+ \left|\sum_{n=2}^{11}(a_S(n)-1)n^{-1/2}e^{-iY\log n}\right|>1/100
+\]
+for each rival throughout the band. The use of $1/2$ here follows from P1. \hfill$\square$
+
+\subsubsection{q.22 How far can I carry these bounds?}\label{v9limits}
+At $Y=12.31$ the difference $H_Y(3/4)-H_Y(1/4)$ is negative. At $12.32$ it is positive. Both readings stay above $0.78$ between those heights. They match somewhere despite the separation of their positions. That event is not a zero.
+
+There is a second limit. Toggling just the largest base $M$ changes only its own coefficient by one in magnitude. The change on the center has modulus $1/\sqrt M$. No positive center margin can work for every cutoff. These tests recover a finite set collectively. The universal correspondence remains open.
+
+\clearpage
+\subsubsection{Circuit MATHIC V9. Reproducing P1--P3}\label{v9cert}
+{\fontsize{10.5}{12.5}\selectfont
+For a height interval of half-width $h$, enclose each phase at the midpoint and widen each component by $h\log n$. For a complex sum in $[a,b]+i[c,d]$ the squared modulus is at least
+$\max(a,-b,0)^2+\max(c,-d,0)^2$. Accept only a strict pass. Otherwise bisect and check both children. For P1 split both parameter intervals and check all four children. An unresolved leaf stops the run.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\rowcolor{mist}Test & Leaves & Finest width & Threshold\\
+P1 real slope & 2,320 & $1/64$ & $2/5$\\
+P2 contrast, 1,023 rivals & 5,340 & $1/2048$ & $1/30$\\
+P3 residual, 1,023 rivals & 3,160 & $1/4096$ & $1/100$
+\end{tabular}
+\end{center}
+The smallest slope lower endpoint rounded down to six places was $0.400036$. The four sign tests used 16, 16, 8 and 8 leaves in table order.
+
+\textbf{Tail bound.} With $N=12$, $P_j(s)=\prod_{r=0}^{j-1}(s+r)$ and $P_0=1$, apply \href{https://dlmf.nist.gov/25.11}{Euler--Maclaurin} to get $\zeta(s)=\sum_{n=1}^{N-1}n^{-s}+A(s)+R(s)$, where
+\begin{align*}
+ A(s)&=N^{-s}\left(\frac N{s-1}+\frac12+
+ \sum_{k=1}^4\frac{B_{2k}P_{2k-1}(s)}{(2k)!\,N^{2k-1}}\right),\\
+ R(s)&=-\frac{P_8(s)}{8!}\int_N^\infty B_8(\{v\})v^{-s-8}\,dv.
+\end{align*}
+The \href{https://dlmf.nist.gov/24.8}{Bernoulli series} gives $|B_8(\{v\})|\le1/30$. Bound the eight factors by $(16,16,16,16,16,17,17,17)$ and call the product of those bounds $K$. Then $|P'_8|\le8K/14$ by the product rule. A multiple of $(1+\log v)v^{-8}$ dominates the differentiated integrand. Since $\log12<5/2$,
+\[
+ |R|\le E_0=\frac K{30\cdot8!\cdot7N^7},\qquad
+ |R'|\le E_0(8/14+5/2+1/7)<0.000054579.
+\]
+The code rounds outward on a $10^{-24}$ grid. Logarithms use range reduction and the odd series for $2\operatorname{atanh}$ through degree 53 with a geometric tail. For the exponential, divide the argument by 64 to bring its modulus below one, use degree 22 with error $3/23!$ per component and square six times.
+
+\textbf{Replay.} Copy the Python block after the typeset source into \texttt{CM\_RH\_Dyad\_01.py}. Run \texttt{python3 -I CM\_RH\_Dyad\_01.py} with Python 3.10 or later and assertions enabled. The separate Lean block checks the ten product equations and supporting implications. Python supplies the interval evidence. ChatGPT assisted with the design, proofs, code and writing of this extension.\par}
+\clearpage
+
+\subsubsection{p.2 Disproof attempts and outcomes}\label{p.2-disproof-attempts-and-outcomes}
+
+\subsubsection{t.1 Break prime admission or move the midpoint}\label{t.1-break-prime-admission-or-move-the-midpoint}
+
+Try to admit a nonprime \hyperref[def_334]{survivor} or place an admitted matched \hyperref[def_307]{event} away from its \hyperref[def_320]{parent} \hyperref[def_318]{midpoint}. Theorem 1 characterizes the survivors exactly. Theorems 2--3 force each admitted event to its identified parent midpoint. Absolute X = \ensuremath{\frac12} additionally requires the common-\hyperref[def_308]{frame} hypothesis in Section I. The challenge is ruled out within those stated premises.
+
+\subsubsection{t.2 Break the bend or introduce a second free coordinate}\label{t.2-break-the-bend-or-introduce-a-second-free-coordinate}
+
+Try to shift the relative origin away from the vertex or give one point on the turned line two altitude addresses. \textbf{Ruled out.} C(0) = v and Im C(Y) = Y. The two legs share the vertex, and the turned line has one free coordinate.
+
+\subsubsection{t.3 Lose a zero in either recovery}\label{t.3-lose-a-zero-in-either-recovery}
+
+Try to lose a crease zero, change its multiplicity, or lose an original nontrivial zero in the aggregate. \textbf{Ruled out in each stated domain.} The Y inverse and local factorization preserve the crease zeros. The poles and residues of D, together with the full relative address, preserve the original zeros and their multiplicities.
+
+\subsubsection{t.4 Break prime-spectrum agreement}\label{t.4-break-prime-spectrum-agreement}
+
+Compare the analytically continued \hyperref[def_323]{prime} formula with the classical zeta readout on the crease. \textbf{Exact agreement.} The Euler product gives the same function on X \textgreater{} 1, and uniqueness of analytic continuation carries that equality to the crease.
+
+\clearpage\subsubsection{t.5 Manufacture cancellation by rotating the output}\label{t.5-manufacture-cancellation-by-rotating-the-output}
+
+Rotate the whole complex output and test whether a nonzero value can become zero. \textbf{Ruled out.} For real \ensuremath{\theta}, \textbar exp(i\ensuremath{\theta}) \ensuremath{\zeta}(s)\textbar\ensuremath{{}^2} = \textbar \ensuremath{\zeta}(s)\textbar\ensuremath{{}^2}.
+
+\subsubsection{t.6 Hide displacement through mirror balance}\label{t.6-hide-displacement-through-mirror-balance}
+
+Test whether opposite offsets can cancel in the aggregate while each remains nonzero. \textbf{The control defeats that shortcut.} A pair d,\ensuremath{-}d has signed sum zero for every d.~Signed pair balance cannot certify \hyperref[def_301]{cancellation} at each original address.
+
+\subsubsection{t.7 Challenge the bounded certificate and finite controls}\label{t.7-challenge-the-bounded-certificate-and-finite-controls}
+
+Section L derives the bounded conclusion under the reviewed analytic bounds. Its included certificate and verifier passed the 7 November 128-disk replay and winding check in the retained implementation. The historical 290 finite controls remain separate. This bounded verification is not an independent new enclosure implementation or a full-strip placement theorem. {[}16{]}
+
+\subsubsection{t.8 Challenge by counting at every height}\label{t.8-challenge-by-counting-at-every-height}
+
+Compare the full pole count and the crease-zero count, including multiplicities. For each T \textgreater{} 0 use the signed open window \ensuremath{-}T \textless{} Im \ensuremath{\rho} \textless{} T in the full strip and \ensuremath{-}T \textless{} Y \textless{} T on the crease. Both counts exclude the endpoints. \textbf{Duplicate of the full RH claim.} Since crease zeros are already included with \hyperref[def_317]{matching} multiplicities, equality at every cutoff is equivalent to equality of the two families.
+
+\clearpage\setlength{\parskip}{5pt}\subsection{Index of definitions}\label{index-of-definitions}
+
+Definitions specify the declared domains and meanings; numerical entries are worked instances. Linked terms open these entries. A linked definition heading returns to a first use; Previous View or Back returns to your exact reading position. For n\ensuremath{\ge}1, D(n) denotes the positive divisors of n; S and C are the survivor and composite sets of Section b.1.
+
+\textbf{0 side of the 0 \textless{} 1 dyad} --- For a parent a\textless b, t(x) = (x\ensuremath{-}a)/(b\ensuremath{-}a) gives t(a) = 0. Separately, a chosen reference A has local coordinate r\textsubscript{A}(A) = 0 under r\textsubscript{A}(x) = x\ensuremath{-}A. These zeros coincide only when A = a; a midpoint reference has t(A) = \ensuremath{\frac12} while r\textsubscript{A}(A) = 0. Neither reference convention makes integer 0 a prime. Sections a.1 and b.3.
+
+\textbf{1 side of the 0 \textless{} 1 dyad} --- The one endpoint sets the unit span relative to zero. Excluding integer 1 from the prime family does not remove the unit used in comparison. L = b \ensuremath{-} a \textgreater{} 0; t(x) = (x \ensuremath{-} a)/L; u(x) = (b \ensuremath{-} x)/L; t + u = 1. \hyperref[EQ05]{EQ05}--\hyperref[EQ06]{EQ06}: parent-relative pair. At a: (t,u) = (0,1); at b: (1,0). This is the paper's dyad readout, not a replacement native definition.
+
+\textbf{2 \textperiodcentered{} prime label and denominator} --- For an integer n \ensuremath{\ge} 1 define D(n) = \{d \ensuremath{\in} \ensuremath{\mathbb{N}} : d divides n\}, where \ensuremath{\mathbb{N}} = \{1,2,\ldots\}. Then D(2) = \{1,2\}, so 2 is prime. Separately define d\textsubscript{k} = k/2 for k \ensuremath{\in} N\textsubscript{0}; this gives 0,\ensuremath{\frac12},1,1\ensuremath{\frac12},2,\ldots{} as half-unit coordinates. The denominator specifies a coordinate spacing, not the prime-selection predicate. Sections b.1 and C.
+
+\textbf{3 \textperiodcentered{} a prime and a comparison value} --- 3 is prime. Two occurrences of 3 may enter a multiplicative comparison: 3 \ensuremath{\times} 3 = 9. Their equal values do not require the two records to be identical. D(3) = \{1,3\}; 3 \ensuremath{\times} 3 = 9. \hyperref[theorem-1]{Theorem 1}: prime label and proper-product witness.
+
+\textbf{4 \textperiodcentered{} composite} --- 2 \ensuremath{\times} 2 = 4. Excluded from the prime candidate family; its record may remain in history. 4 = 2 \ensuremath{\times} 2 \ensuremath{\in} C; 4 \ensuremath{\notin} S. \hyperref[EQ04]{EQ04}.
+
+\textbf{5 \textperiodcentered{} prime} --- No factorization into two integers greater than one. Retained in the prime candidate family. D(5) = \{1,5\}; 5 \ensuremath{\in} S. \hyperref[theorem-1]{Theorem 1}.
+
+\textbf{6 \textperiodcentered{} composite} --- 2 \ensuremath{\times} 3 = 6. Excluded from the prime candidate family; its record may remain in history. 6 = 2 \ensuremath{\times} 3 \ensuremath{\in} C; 6 \ensuremath{\notin} S. \hyperref[EQ04]{EQ04}.
+
+\textbf{7 \textperiodcentered{} prime} --- No factorization into two integers greater than one. Retained in the prime candidate family. D(7) = \{1,7\}; 7 \ensuremath{\in} S. \hyperref[theorem-1]{Theorem 1}.
+
+\textbf{8 \textperiodcentered{} composite} --- 2 \ensuremath{\times} 4 = 8. Excluded from the prime candidate family; its record may remain in history. 8 = 2 \ensuremath{\times} 4 \ensuremath{\in} C; 8 \ensuremath{\notin} S. \hyperref[EQ04]{EQ04}.
+
+\textbf{9 \textperiodcentered{} composite} --- 3 \ensuremath{\times} 3 = 9. Excluded from the prime candidate family; its record may remain in history. 9 = 3 \ensuremath{\times} 3 \ensuremath{\in} C; 9 \ensuremath{\notin} S. \hyperref[EQ04]{EQ04}.
+
+\phantomsection\label{def_298}{}\hyperref[use_298]{\textbf{Affine transport}} --- Applying f(x) = \ensuremath{\alpha}x+\ensuremath{\beta}, \ensuremath{\alpha} \ensuremath{\ne} 0, to the event and both endpoints together. Section F, \hyperref[theorem-4]{Theorem 4}; standard mathematics. See {[}\hyperref[ref-2]{2}, §2.7{]}.
+
+\phantomsection\label{def_299}{}\hyperref[use_299]{\textbf{Bent path and signed chart}} --- The nonnegative distance parameter traverses the X leg and then the positive Y leg. The signed crease chart includes both positive and negative heights. See Section I.
+
+\phantomsection\label{def_300}{}\hyperref[use_313]{\textbf{Bijective / inverse}} --- A map f:X\ensuremath{\to}Y is bijective if it is injective and \ensuremath{\forall}y \ensuremath{\in} Y there exists x \ensuremath{\in} X with f(x) = y. Its inverse g:Y\ensuremath{\to}X satisfies g\ensuremath{\circ}f = id\textsubscript{X} and f\ensuremath{\circ}g = id\textsubscript{Y}. A left inverse alone proves injectivity, not surjectivity onto an independently specified Y. Sections E and H. See {[}\hyperref[ref-3]{3}, §12.5{]}.
+
+\phantomsection\label{def_301}{}\hyperref[use_301]{\textbf{Cancellation}} --- The set operation S = N\textsubscript{0}\ensuremath{\setminus}(\{0,1\}\ensuremath{\cup}C), where C = \{uv : u,v \ensuremath{\in} N\textsubscript{0}, u \ensuremath{\ge} 2, v \ensuremath{\ge} 2\}. Thus a label is cancelled precisely when it lies in \{0,1\}\ensuremath{\cup}C. This operation acts on membership in S; it specifies no deletion operation on stored records. Sections b.1 and C.
+
+\phantomsection\label{def_302}{}\hyperref[use_320]{\textbf{Candidate}} --- An element n of N\textsubscript{0} = \{0,1,2,\ldots\}, before application of the selection predicate. The candidate domain includes 0 and 1; membership in that domain does not imply primality. Section b.1.
+
+\phantomsection\label{def_303}{}\hyperref[use_315]{Carry / decoder / exact recovery --- Let \ensuremath{\mathcal{H}} be the inherited-state domain and \ensuremath{\mathcal{E}} the encoding space. An encoder K:\ensuremath{\mathcal{H}}\ensuremath{\to}\ensuremath{\mathcal{E}} has a decoder R:K(\ensuremath{\mathcal{H}})\ensuremath{\to}\ensuremath{\mathcal{H}}. Exact recovery means R(K(h)) = h for every h \ensuremath{\in} \ensuremath{\mathcal{H}}. Consequently K is injective. The illustrative encoding K(h) = (h,e) retains the declared inherited component and makes no storage-efficiency claim. Section H.}
+
+\phantomsection\label{def_304}{}\hyperref[use_320]{\textbf{Composite / proper factorization}} --- A number expressible as uv with whole-number factors u,v \ensuremath{\ge} 2. C denotes that composite set. Section b.1; standard mathematics. See {[}\hyperref[ref-1]{1}, §1.1.1{]}.
+
+Delivery mechanics --- The continuing-witness example defined in Section a.1: rn(x) = x\ensuremath{-}An and rn(An) = 0. W is the retained identity, An the stage address, and Hn the displayed sequence of earlier identity-and-address records. The formula recenters; it does not generate addresses.
+
+\phantomsection\label{def_306}{}\hyperref[use_315]{Euler-Zeno in Prime Relatives (EZPR) --- Euler-Zeno in Prime Relatives (EZPR) is the construction specified in Sections B--E: select S, associate retained records with labels p \ensuremath{\in} S, supply a parent span and two readings for each admitted event, and impose equal readings. Selection and matching are separate conditions. Theorems 1--6 in Sections C--H establish consequences of those conditions.}
+
+\phantomsection\label{def_307}{}\hyperref[use_320]{Event --- The marked location x \ensuremath{\in} \ensuremath{\mathbb{R}} in a specified parent record, together with its readings t = (x\ensuremath{-}a)/(b\ensuremath{-}a) and u = (b\ensuremath{-}x)/(b\ensuremath{-}a). For an event inside its parent, a \ensuremath{\le} x \ensuremath{\le} b and t,u \ensuremath{\in} {[}0,1{]}. Matching additionally requires t = u. The term does not introduce a time variable or physical propagation law. Sections b.2--b.3.}
+
+\phantomsection\label{def_308}{}\hyperref[use_308]{\textbf{Frame / chart}} --- A coordinate chart assigns real addresses to the locations under consideration. This paper uses relative translation r\textsubscript{A}(x) = x\ensuremath{-}A, A \ensuremath{\in} \ensuremath{\mathbb{R}}, and affine changes f(x) = \ensuremath{\alpha}x+\ensuremath{\beta}, \ensuremath{\alpha} \ensuremath{\ne} 0. Their inverses are r\textsubscript{A}\ensuremath{{}^{-1}}(y) = y+A and f\ensuremath{{}^{-1}}(y) = (y\ensuremath{-}\ensuremath{\beta})/\ensuremath{\alpha}. A comparison across charts requires the specified connecting map; equal written numerals in different charts alone do not identify a location. Sections a.1 and F.
+
+\phantomsection\label{def_309}{}\hyperref[use_335]{\textbf{Generation / recursive preservation}} --- Let G\textsubscript{n} be the record collection at stage n \ensuremath{\in} N\textsubscript{0}. Assume every record in G\textsubscript{0} is valid, inherited records retain validity at the next stage, and every newly admitted record is valid. Induction then gives validity throughout every G\textsubscript{n}. Here validity means satisfaction of the declared parent, incidence, and matching conditions. Section G.
+
+\phantomsection\label{def_310}{}\hyperref[use_310]{\textbf{Incidence}} --- For E(t) = a+Lt and T(u) = b\ensuremath{-}Lu, with L = b\ensuremath{-}a\textgreater0, incidence means E(t) = T(u). Subtracting a and dividing by L gives t+u = 1. This equality identifies a common location but does not by itself require t = u. Section D.
+
+\phantomsection\label{def_311}{}\hyperref[use_311]{\textbf{Induction}} --- Prove a starting stage and prove that validity at one stage implies validity at the next. The result then holds at every finite stage. Section G; standard proof method. See {[}\hyperref[ref-3]{3}, §10.1{]}.
+
+\phantomsection\label{def_312}{}\hyperref[use_315]{\textbf{Infinite addressing}} --- The paper's term for specifying an entire indexed family and proving a universally quantified property: for an arbitrary p \ensuremath{\in} S, prove P(p), hence \ensuremath{\forall}p \ensuremath{\in} S, P(p). This denotes a mode of specification and proof, not an algorithm that enumerates infinitely many inputs in finite time. Section E.
+
+\phantomsection\label{def_313}{}\hyperref[use_313]{Injective --- A map f:X\ensuremath{\to}Y is injective if \ensuremath{\forall}x1,x2 \ensuremath{\in} X, f(x1) = f(x2) implies x1 = x2. Section H applies this definition to the carry map K. See {[}3, §12.2{]}.}
+
+\phantomsection\label{def_314}{}\hyperref[use_314]{\textbf{Label}} --- The numerical identifier p retained in a record. It is distinct from event location x\textsubscript{p}. Section b.2; paper definition.
+
+\phantomsection\label{def_315}{}\hyperref[use_315]{\textbf{Lean / Mathlib}} --- Lean is an interactive theorem prover and programming language {[}\hyperref[ref-5]{5}{]}. Mathlib is a community-developed library of formalized mathematics; its architecture and collaborative development are described in {[}\hyperref[ref-8]{8}{]}. That 2020 publication predates Lean 4 and is cited for library background, not as evidence of this manuscript's build or proof coverage. The companion README identifies the archived source, library revision, and exact coverage of this paper's formal development.
+
+\phantomsection\label{def_316}{}\hyperref[use_316]{Local closure --- In the prime-record model, incidence and matching put every admitted event at its identified parent midpoint (Theorems 2--3). In the analytic readout, Theorem 8 gives exact recovery of zeros already on the signed crease, with multiplicity. These domains are distinct. Original-zero recovery in Theorem 9 retains the real offset; Section K proves the universal placement equivalence, not universal placement itself.}
+
+\phantomsection\label{def_317}{}\hyperref[use_320]{\textbf{Matching / admission rule}} --- An incident pair is matched when t = u. Together, t+u = 1 and t = u imply t = u = \ensuremath{\frac12}. Matching is an admission condition of this model, not a conclusion of the arithmetic definition of a prime. Sections b.3 and D.
+
+\phantomsection\label{def_318}{}\hyperref[use_320]{\textbf{Midpoint / crease}} --- The location (a\textsubscript{p}+b\textsubscript{p})/2. ``Crease'' is this paper's name for the parent midpoint; the term alone asserts no physical fold. Sections b.4 and D; paper convention.
+
+\phantomsection\label{def_319}{}\hyperref[use_319]{Off-crease --- In the prime-record model, an event differs from its identified parent midpoint. In the analytic common frame, an input has Re s \ensuremath{\ne} \ensuremath{\frac12}, equivalently real offset d \ensuremath{\ne} 0. Theorem 3 excludes off-midpoint admitted matched records; it does not establish universal critical-line placement of zeta zeros. Sections E, I, and K.}
+
+\phantomsection\label{def_320}{}\hyperref[use_320]{\textbf{Parent / parent span}} --- A parent comprises an identifier \ensuremath{\kappa} and endpoints a,b \ensuremath{\in} \ensuremath{\mathbb{R}} with a\textless b. Its span is {[}a,b{]}, and its length is L = b\ensuremath{-}a\textgreater0. Both readings of an event must use this same identified parent and this same L. Two distinct identifiers may have equal endpoint coordinates without representing the same parent. Sections b.2 and E.
+
+\phantomsection\label{def_321}{}\hyperref[use_321]{\textbf{Participant / projector}} --- A participant identifier distinguishes an operand or perspective retained in a comparison record. In the paper's one-dimensional representation, the two projector readings are E(t) = a+(b\ensuremath{-}a)t and T(u) = b\ensuremath{-}(b\ensuremath{-}a)u, for t,u \ensuremath{\ge} 0. These parameterizations are the mathematical objects used here; the archival perspective terminology does not supply an additional receiver or reflection operation. Sections b.4 and D.
+
+\textbf{Premise / theorem / proof} --- A premise is an input condition; a theorem is a statement derived from specified conditions; a proof supplies that derivation. Used throughout; standard logical terminology.
+
+\phantomsection\label{def_323}{}\hyperref[use_320]{\textbf{Prime}} --- For p \ensuremath{\in} N\textsubscript{0}, p is prime if p \ensuremath{\ge} 2 and every positive divisor d of p satisfies d = 1 or d = p. Equivalently, no u,v \ensuremath{\in} N\textsubscript{0} with u,v \ensuremath{\ge} 2 satisfy p = uv. Here d divides p when p = dk for some k \ensuremath{\in} N\textsubscript{0}. Section C; {[}\hyperref[ref-1]{1}, §1.1.1{]}.
+
+\phantomsection\label{def_324}{}\hyperref[use_313]{\textbf{Projection}} --- A map retaining one component of a pair, such as (p,1/2)\ensuremath{\mapsto}p. Section E; standard mathematics.
+
+\textbf{Ray} --- Here a parameterized half-line E\textsubscript{p}(t) = a\textsubscript{p}+L\textsubscript{p} t or T\textsubscript{p}(u) = b\textsubscript{p}\ensuremath{-}L\textsubscript{p} u for nonnegative parameters. Parameters are coordinates, not time. Section D; mathematical representation introduced here.
+
+\phantomsection\label{def_326}{}\hyperref[use_326]{Real offset --- At an original zero \ensuremath{\rho} = X + iY, define d = X \ensuremath{-} \ensuremath{\frac12}. Its full address is (Y,d), and C(Y) + d = \ensuremath{\rho}. The same-height difference \ensuremath{\rho} \ensuremath{-} C(Y) equals d and vanishes exactly when X = \ensuremath{\frac12}. Section K.}
+
+\phantomsection\label{def_327}{}\hyperref[use_327]{\textbf{Record}} --- A retained record Q contains a numerical label p, participant identifiers, a parent identifier, its endpoints a\textless b, and an event address x. Its normalized readings are derived from these fields. Q\textsubscript{n} denotes a record at stage n; H\textsubscript{n} = (Q\textsubscript{0},\ldots,Q\textsubscript{n}) denotes the ordered history in the worked example. A record and a history are different objects. Equal event addresses do not imply equal records. Sections b.2 and h.1.
+
+\phantomsection\label{def_328}{}\hyperref[use_328]{\textbf{Relative progress / normalized reading}} --- t\textsubscript{p} = (x\textsubscript{p}\ensuremath{-}a\textsubscript{p})/L\textsubscript{p} or u\textsubscript{p} = (b\textsubscript{p}\ensuremath{-}x\textsubscript{p})/L\textsubscript{p}. Normalization divides by the same nonzero parent length. These are directed coordinates; inside the segment they are fractions measured from opposite ends. Section b.3; paper definition. See {[}\hyperref[ref-2]{2}, §2.6{]}.
+
+\phantomsection\label{def_329}{}\hyperref[use_329]{\textbf{Retention / inherited state}} --- An inherited state h is retained by K when a specified decoder R satisfies R(K(h)) = h. Additional experience e may be stored with h, but the recovery claim concerns h. Merely keeping a label or an address is insufficient unless it determines the entire state being claimed as recoverable. Section H.
+
+\phantomsection\label{def_330}{}\hyperref[use_330]{Riemann zeta function and Riemann hypothesis --- Initially \ensuremath{\zeta}(s) = \(\sum_{n=1}^{\infty}n^{-s}\) for Re s \textgreater{} 1, continued meromorphically with a pole at s = 1. The trivial zeros are \ensuremath{-}2, \ensuremath{-}4, \ensuremath{-}6, \ldots. The nontrivial zeros lie in the open strip 0 \textless{} Re s \textless{} 1. The Riemann hypothesis asserts Re \ensuremath{\rho} = \ensuremath{\frac12} for every nontrivial zero \ensuremath{\rho}. {[}4, 7{]}}
+
+In the analytic realization, write s = X + iY. The signed chart C(Y) = \ensuremath{\frac12} + iY has one free real parameter. The positive bent path agrees with it for Y \ensuremath{\ge} 0. The readout F(Y) = \ensuremath{\zeta}(C(Y)) covers precisely the crease zeros. The aggregate transform recovers every original strip zero; its full address retains (Y,d). Coverage by Y alone is the full-strip placement condition in Section K.
+
+\phantomsection\label{def_332}{}\hyperref[use_332]{\textbf{Shared parent}} --- The same identified parent interval is used by the compared records. Distinct parents with equal endpoint coordinates have the same numerical midpoint, but remain distinct parents. Equal normalized readings alone do not establish a common parent or address. Section E; paper condition.
+
+\phantomsection\label{def_333}{}\hyperref[use_333]{Signed height window --- For each T \textgreater{} 0, both counts in t.8 use the open window \ensuremath{-}T \textless{} Im \ensuremath{\rho} \textless{} T, or \ensuremath{-}T \textless{} Y \textless{} T on the crease. Endpoints are excluded, and zeros are counted with multiplicity. Equality at every cutoff is equivalent to universal crease placement. Section p.2.}
+
+\phantomsection\label{def_334}{}\hyperref[use_334]{\textbf{Survivor / surviving family}} --- S = N\textsubscript{0}\ensuremath{\setminus}(\{0,1\}\ensuremath{\cup}C), with C the set of proper products. A survivor is an element n \ensuremath{\in} S. The Prime Survivor Equivalence Theorem establishes n \ensuremath{\in} S if and only if n is prime. Sections b.1 and C.
+
+\phantomsection\label{def_335}{}\hyperref[use_335]{\textbf{Union / coverage}} --- The generated collection is G = \ensuremath{\bigcup}\textsubscript{n} \ensuremath{\in} N\textsubscript{0} G\textsubscript{n}: q \ensuremath{\in} G exactly when q \ensuremath{\in} G\textsubscript{n} for some finite n. Coverage of primes is the additional statement \ensuremath{\forall}p \ensuremath{\in} S, \ensuremath{\exists}q \ensuremath{\in} G with label(q) = p. Preservation of validity does not establish this additional statement. Section G. See {[}\hyperref[ref-3]{3}, §1.8{]}.
+
+\textbf{VPA} --- VPA expands to Value, Perception, Action in the TRYX source vocabulary. It is contextual terminology in this paper, not an additional axiom of Theorems C--H. Their operative objects are explicitly defined records, readings, matching conditions, and recovery maps. No independent mathematical definition of the full native VPA system is established here. Section b.4.
+
+\phantomsection\label{def_337}{}\hyperref[use_337]{\textbf{Whole numbers / nonnegative integers}} --- 0,1,2,..., denoted N\textsubscript{0}. Domain of candidate labels. Section b.1; standard mathematics.
+
+X line / signed Y chart --- The prime-record construction uses an affine real X line (Section b.2). Its analytic realization uses complex inputs s = X + iY and the one-parameter signed crease C(Y) = \ensuremath{\frac12} + iY (Section I). A path constraint fixes its own image; full-address recovery retains the real offset required for arbitrary original zeros. Section K.
+
+\small\setlength{\parskip}{3pt}\clearpage\subsection{References}\label{references}
+
+\phantomsection\label{ref-1}{[}1{]} William Stein. \emph{Elementary Number Theory: Primes, Congruences, and Secrets}. Author's online edition, 23 January 2017. Chapter 1, §1.1.1, Definitions 1.1.1 and 1.1.3. \href{https://wstein.org/ent/ent.pdf}{Full text}.
+
+\phantomsection\label{ref-2}{[}2{]} Jean Gallier. \emph{Geometric Methods and Applications for Computer Science and Engineering}. Second edition, author-hosted version dated 10 October 2025. Chapter 2, especially §§2.2, 2.6--2.7 and Definition 2.6. \href{https://www.cis.upenn.edu/~jean/gma-v2-root.pdf}{Full text}.
+
+\phantomsection\label{ref-3}{[}3{]} Richard Hammack. \emph{Book of Proof}. Third edition, revision 3.4. Richard Hammack, Richmond, Virginia, 2018. §§1.5, 1.8, 10.1, 12.2, 12.4--12.5. ISBN 978-0-9894721-2-8. \href{https://richardhammack.github.io/BookOfProof/Main.pdf}{Full text}.
+
+\phantomsection\label{ref-4}{[}4{]} National Institute of Standards and Technology. \emph{NIST Digital Library of Mathematical Functions}. F. W. J. Olver et al., eds.~\href{https://dlmf.nist.gov/25.2}{§25.2, Definition and Expansions}, \href{https://dlmf.nist.gov/25.4}{§25.4, Reflection Formulas}, \href{https://dlmf.nist.gov/25.10}{§25.10, Zeros}, and \href{https://dlmf.nist.gov/27.4}{§27.4, Euler Products and Dirichlet Series}. Accessed 6 November 2026.
+
+\phantomsection\label{ref-5}{[}5{]} Leonardo de Moura and Sebastian Ullrich. \emph{The Lean 4 Theorem Prover and Programming Language (System Description)}. In Automated Deduction -- CADE 28, Lecture Notes in Computer Science 12699, Springer, 2021, pp. 625--635. DOI: 10.1007/978-3-030-79876-5\_37. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{Full text}.
+
+\phantomsection\label{ref-6}{[}6{]} Bernhard Riemann. \emph{Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse} {[}On the Number of Primes Less Than a Given Magnitude{]}. Monatsberichte der Berliner Akademie, November 1859. English translation by David R. Wilkins, hosted by the Clay Mathematics Institute. \href{https://www.claymath.org/library/historical/riemann/english/EZeta.pdf}{English translation}.
+
+\phantomsection\label{ref-7}{[}7{]} Enrico Bombieri. \emph{Problems of the Millennium: the Riemann Hypothesis}. Clay Mathematics Institute, undated online exposition, §§I--II. Accessed 1 November 2026. \href{https://www.claymath.org/wp-content/uploads/2022/05/riemann.pdf}{Full text}.
+
+\phantomsection\label{ref-8}{[}8{]} The mathlib Community. ``The Lean Mathematical Library.'' In \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP '20)}. ACM, New York, 2020, pp. 367--381. DOI: \href{https://doi.org/10.1145/3372885.3373824}{10.1145/3372885.3373824}. \href{https://leanprover-community.github.io/papers/mathlib-paper.pdf}{Full text}.
+
+\phantomsection\label{ref-9}{[}9{]} Jeffrey C. Lagarias. ``An Elementary Problem Equivalent to the Riemann Hypothesis.'' \emph{The American Mathematical Monthly} 109 (2002), 534--543. Theorem 1.1 and §§1--3. \href{https://arxiv.org/abs/math/0008177v2}{Author's preprint, revised 6 May 2001}.
+
+\phantomsection\label{ref-10}{[}10{]} Dave Platt and Tim Trudgian. \emph{The Riemann Hypothesis Is True up to 3 \textperiodcentered{} 10\textsuperscript{12}}. \emph{Bulletin of the London Mathematical Society} 53(3), 2021, pp. 792--797. Theorem 1 and §2. Author preprint: \href{https://arxiv.org/abs/2004.09765}{arXiv:2004.09765}. Published version: \href{https://doi.org/10.1112/blms.12460}{doi:10.1112/blms.12460}.
+
+\phantomsection\label{ref-18}{[}18{]} Lars V. Ahlfors. \emph{Complex Analysis}. 3rd ed.~McGraw-Hill, 1979. Chapter 4, Theorem 18, argument principle. \href{https://mccuan.math.gatech.edu/courses/6321/lars-ahlfors-complex-analysis-third-edition-mcgraw-hill-science_engineering_math-1979.pdf}{Digitized edition}.
+
+\subsubsection{Project sources and verification records}\label{project-sources-and-verification-records}
+
+\phantomsection\label{ref-11}{[}11{]} Gattenby, V. L. \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/main/references/historical/15_PAPER.html.txt}{Euler-Zeno in Prime Relatives, approved V32}. November 2026. Sections C--H.
+
+\phantomsection\label{ref-12}{[}12{]} \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/main/references/historical/10_MATHIC.txt}{Historical prime admission and relative coordinates, PC1--PC7}. October 30, 2026.
+
+\phantomsection\label{ref-13}{[}13{]} \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/main/references/historical/11_MATHIC.md}{Prime Crease V6 source} and \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/main/references/historical/08_THEOREM.md}{historical perpendicular-line theorem}.
+
+\phantomsection\label{ref-14}{[}14{]} \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/main/references/historical/07_THEOREM.md}{Prime-trace correspondence theorem}. October 18, 2026.
+
+\phantomsection\label{ref-15}{[}15{]} \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/main/references/historical/12_RELATIVE_COORDINATE_ADDENDUM.md}{Relative-coordinate addendum}. November 5, 2026.
+
+\phantomsection\label{ref-16}{[}16{]} Contour certificate, verifier and 7 November replay; archived October--November reports. \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/main/evidence/contour/README.md}{Certificate and replay.}
+
+\phantomsection\label{ref-17}{[}17{]} Consolidated PrimeCrease source and successful V8 verification; historical V5 archive. \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/main/lean/PrimeCrease.lean}{Current source.} \href{https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/blob/main/LEAN_VERIFICATION_CURRENT.md}{Verification.}
+
+\normalsize\setlength{\parskip}{6pt}\clearpage\subsection{Q. Formal verification and source notes}\label{q.-formal-verification-and-source-notes}
+\textbf{V9 companion.} Save the Lean block between the source markers as \texttt{EZPR\_V9.lean}. With Lean 4.34.0-rc2 run \texttt{lean -DwarningAsError=true EZPR\_V9.lean}. All five declarations compiled. They check the exact generator product criterion, equality under separation, integer-grid centering, nearest-choice recovery and a conditional grid error estimate. The slope, sign and complex separation inequalities in Section P are computer-assisted results outside this Lean check.
+
+
+Historical V8 verification. The archived project supplies one consolidated PrimeCrease.lean, with no local proof-file imports. Its exact source passed compilation with warnings treated as errors and the one-module Lake build using Lean 4.34.0-rc2 and Mathlib revision 85e3a25e006c35636f0e53b0e9296caca2685bc0. The preserved logs report only propext, Classical.choice and Quot.sound. The source and pinned environment are unchanged from verified V8; no new Lean run was needed for this editorial successor. Theorems 4--6 retain written proofs. The table states the formal correspondence and preserves each statement's hypotheses. {[}17{]}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4797}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5203}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Claim
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Lean declaration
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Common-frame crease under its stated hypothesis & common\_crease \\
+Turned path evaluation & bent\_zeta\_readout \\
+Exact crease zeros and multiplicity & \begin{minipage}[t]{\linewidth}\raggedright
+readout\_exact,\\
+readout\_preserves\_analytic\_order\strut
+\end{minipage} \\
+Prime spectrum and weighted series & \begin{minipage}[t]{\linewidth}\raggedright
+prime\_spectrum\_agrees,\\
+aggregate\_agrees\strut
+\end{minipage} \\
+Simple poles and residue form & \begin{minipage}[t]{\linewidth}\raggedright
+aggregate\_simple\_pole\_iff,\\
+aggregate\_residue\_form\strut
+\end{minipage} \\
+Full address and placement equivalence & \begin{minipage}[t]{\linewidth}\raggedright
+decode\_encode,\\
+full\_coverage\_iff\_placement\strut
+\end{minipage} \\
+\end{longtable}
+
+Reproduction. From the included lean directory, with the pinned toolchain installed, run lake env lean -DwarningAsError=true PrimeCrease.lean, then lake build. Dependency retrieval requires network access. The included receipt and logs record the successful prior compilation and build of this unchanged source; the earlier V5 two-file instructions are historical. For the bounded contour replay, run python3 evidence/contour/replay.py from the extracted packet root. The included 7 November result records 128 exact disk matches and winding one. The launcher uses the retained arithmetic implementation; no independent new enclosure implementation or proof-kernel check is claimed.
+
+\end{document}
+% BEGIN PYTHON
+"""CM.RH.Dyad.01 | TRYX RH 1D candidate, 2026-12-31. Python 3.10+, standard library only.
+Outward fixed-point integer intervals. No network, external data or zeta calls.
+"""
+from fractions import Fraction as F
+from math import factorial,prod
+from functools import lru_cache
+B=10**24
+class R:
+ def __init__(self,a,b=None):
+  self.a=a; self.b=a if b is None else b
+  if self.a>self.b: raise ArithmeticError()
+ def __neg__(self):return R(-self.b,-self.a)
+ def __add__(self,y):
+  y=r(y);return R(self.a+y.a,self.b+y.b)
+ __radd__=__add__
+ def __sub__(self,y):return self+-r(y)
+ def __mul__(self,y):
+  if type(y)==int:return R(self.a*y,self.b*y) if y>=0 else -self*(-y)
+  y=r(y);p=(self.a*y.a,self.a*y.b,self.b*y.a,self.b*y.b)
+  return R(min(p)//B,-(-max(p)//B))
+ __rmul__=__mul__
+ def inv(self):
+  if self.a<=0:raise ArithmeticError()
+  return R(B*B//self.b,-(-B*B//self.a))
+ def widen(self,q):
+  h=r(q).b;return R(self.a-h,self.b+h)
+def r(x):
+ if isinstance(x,R):return x
+ if type(x)==int:return R(B*x)
+ if not isinstance(x,F):raise TypeError()
+ return R(B*x.numerator//x.denominator,-(-B*x.numerator//x.denominator))
+def logpart(q):
+ t=(q-1)/(q+1)
+ assert 0<=t<=F(1,3)
+ return r(sum(2*t**k/k for k in range(1,55,2))).widen(2*t**55/(55*(1-t*t)))
+def log(n):
+ k=n.bit_length()-1
+ return logpart(F(n,2**k))+k*logpart(F(2))
+def mul(z,w):
+ a,b=z;c,d=w
+ return (a*c-b*d,a*d+b*c)
+def add(z,w):return (z[0]+w[0],z[1]+w[1])
+def scale(z,c):return (z[0]*c,z[1]*c)
+one=(r(1),r(0))
+def expc(z):
+ # The exact argument divided by 64 has modulus <= 1 (only pure inputs).
+ assert any(a.a==a.b==0 for a in z) and all(max(abs(a.a),abs(a.b))<=64*B for a in z)
+ v=one
+ for i in range(22,0,-1):v=add(one,scale(mul(z,v),r(F(1,64*i))))
+ v=tuple(a.widen(F(3,factorial(23))) for a in v)
+ for _ in range(6):v=mul(v,v)
+ return v
+N=12
+L={n:log(n) for n in range(2,N+1)}
+weights={}  # populated by the decoder before interval evaluation
+# Bound for the derivative of the periodic Bernoulli remainder.
+M=[16]*5+[17]*3
+assert all((j+1)**2+225<=a*a for j,a in enumerate(M)) and L[N].b<5*B//2
+E=r(F(prod(M),30*factorial(8)*7*N**7)*(F(8,14)+F(5,2)+F(1,7)))
+coef=[r(b/(factorial(2*k)*N**(2*k-1))) for k,b in enumerate([F(1,6),F(-1,30),F(1,42),F(-1,30)],1)]
+def boundary(x,y,A):
+ h=x-1; v=(h*h+y*y).inv(); inv=(h*v,-y*v)
+ d=add(scale(add(scale(inv,L[N]),mul(inv,inv)),-N),(-L[N]*r(F(1,2)),r(0)))
+ P=one;D=(r(0),r(0))
+ for j in range(7):
+  z=(x+j,y)
+  D,P=add(mul(D,z),P),mul(P,z)
+  if j%2==0:d=add(d,scale(add(D,scale(P,-L[N])),coef[j//2]))
+ return mul(A,d)[0]
+@lru_cache(None)
+def radial(x):
+ return {n:expc((-l*r(x),r(0)))[0] for n,l in L.items()}
+@lru_cache(None)
+def phases(y):
+ return {n:expc((r(0),-l*r(y))) for n,l in L.items()}
+def box(a,b,c,d):
+ assert len(weights)==N-2
+ assert 0<=a<=b<=1 and 0<=c<=d<=15
+ x=R(r(a).a,r(b).b);y=R(r(c).a,r(d).b)
+ ph=phases((c+d)/2);lo=radial(b);hi=radial(a)
+ z={}
+ for n,l in L.items():
+  radius=l*r((d-c)/2)
+  z[n]=scale(tuple(t.widen(radius) for t in ph[n]),R(lo[n].a,hi[n].b))
+ h=boundary(x,y,z[N])-sum(weights[n]*z[n][0] for n in weights)
+ return h.widen(E),z
+# New circuit. See CM_RH_Dyad_01.md for the precise theorem.
+def feed(mask):
+ out={n:r(0) for n in range(2,N)}
+ for j in range(2,N):
+  if mask & (1<<(j-2)):
+   q=j
+   while q<N:
+    for n in range(q,N,q):out[n]=out[n]+L[j]
+    q*=j
+ return out
+
+def separated(err,den=30):
+ # Lower bound on the modulus of the endpoint difference error,
+ # in squared grid units, on each entire closed parameter interval.
+ todo=[(0,1)]
+ count=0
+ finest=1
+ while todo:
+  i,m=todo.pop()
+  ph=phases(14+F(2*i+1,2*m))
+  z=(r(0),r(0))
+  for n,w in err.items():
+   h=tuple(t.widen(L[n]*r(F(1,2*m))) for t in ph[n])
+   z=add(z,scale(h,w))
+  sq=sum(max(t.a,-t.b,0)**2 for t in z)
+  if den*den*sq>B**2:
+   count+=1
+   finest=max(finest,m)
+  elif m<8192:
+   todo.extend([(2*i,2*m),(2*i+1,2*m)])
+  else:raise ArithmeticError(('Unresolved candidate',i,m))
+ return count,finest
+
+def decode():
+ # Target finite derivative uses ordinary log n, no list of primes.
+ # Exact product equality avoids treating interval overlap as equality.
+ hits=[]; count=0; finest=1
+ for mask in range(1<<(N-2)):
+  w=feed(mask)
+  err={}
+  for n in w:
+   product=1
+   for j in range(2,N):
+    if mask & (1<<(j-2)):
+     k=n
+     while k%j==0:
+      k//=j
+      product*=j
+   if product!=n:err[n]=(w[n]-L[n])*r(F(n-1,n))
+  if not err:hits.append(mask)
+  else:
+   a,b=separated(err)
+   count+=a;finest=max(finest,b)
+ assert len(hits)==1
+ selected=[j for j in range(2,N) if hits[0] & (1<<(j-2))]
+ primes=[n for n in range(2,N) if all(n%k for k in range(2,n))]
+ assert selected==primes and 120*E.b<B
+ print('T1-T3 | exact survivor',selected,'| excluded 1023 | leaves',count,'| finest 1/',finest)
+ print('Alternative complex endpoint contrasts differ by > 1/30 on every wire.')
+ return hits[0], feed(hits[0])
+
+def certify():
+ stack=[(0,0,1)];leaves=0;depth=1;minimum=100*B;area=F(0)
+ while stack:
+  i,j,m=stack.pop()
+  h,_=box(F(i,m),F(i+1,m),14+F(j,m),14+F(j+1,m))
+  if h.a>2*B//5:
+   minimum=min(minimum,h.a);leaves+=1;depth=max(depth,m);area+=F(1,m*m)
+  else:
+   if m>=256:raise ArithmeticError((i,j,m,h.a))
+   stack.extend((2*i+k,2*j+l,2*m) for k in (0,1) for l in (0,1))
+ assert area==1
+ print('T4-T6 | slope leaves',leaves,'| finest 1/',depth,'| area',area)
+ print('Lower bound rounded down in millionths',minimum*10**6//B)
+ print('Single tail error ceiling in billionths',-(-E.b*10**9//B))
+ print('T7-T8 | by reflection and mean value theorem any zero here has X=1/2.')
+E0=r(F(prod(M),30*factorial(8)*7*N**7))
+def signal(x,c,d):return value(x,x,c,d)[0]
+
+def bounds(u):
+ # Outward rounding to millionths.
+ return (u.a*10**6//B,-(-u.b*10**6//B))
+
+def collision():
+ a,b=F(1,4),F(3,4)
+ c,d=F(1231,100),F(1232,100)
+ low=signal(b,c,c)-signal(a,c,c)
+ high=signal(b,d,d)-signal(a,d,d)
+ left,right=signal(a,c,d),signal(b,c,d)
+ print("Outward enclosures in millionths")
+ print("H(3/4)-H(1/4) at Y=12.31:",bounds(low))
+ print("H(3/4)-H(1/4) at Y=12.32:",bounds(high))
+ print("H(1/4) throughout bracket:",bounds(left))
+ print("H(3/4) throughout bracket:",bounds(right))
+ if not (low.b<0<high.a and left.a>0 and right.a>0):
+  raise ArithmeticError("Inconclusive collision test")
+ print("Continuity forces equal nonzero real readings at distinct reflected positions.")
+
+def zero_test():
+ # Integrate each candidate derivative with identical tail and constant.
+ # At an actual zero the only remaining terms are coefficient differences.
+ count=0;finest=1
+ for mask in range(1024):
+  if mask==winner:continue
+  w=feed(mask)
+  err={n:(w[n]-L[n])*L[n].inv()*radial(F(1,2))[n] for n in w}
+  a,b=separated(err,100)
+  count+=a;finest=max(finest,b)
+ print('Zero test | 1023 excluded | residual > 1/100 | leaves',count,'| finest 1/',finest)
+
+def value(a,b,c,d):
+ _,z=box(a,b,c,d)
+ x=R(r(a).a,r(b).b);y=R(r(c).a,r(d).b)
+ h=x-1
+ v=(h*h+y*y).inv()
+ T=add(scale((h*v,-y*v),N),(r(F(1,2)),r(0)))
+ P=one
+ for j in range(7):
+  P=mul(P,(x+j,y))
+  if j%2==0:T=add(T,scale(P,coef[j//2]))
+ full=mul(z[N],T)
+ for n in range(2,N):full=add(full,z[n])
+ return (full[0]+1).widen(E0),full[1].widen(E0)
+
+def existence():
+ # Verify four strict boundary signs by adaptive bisection.
+ x0,x1=F(49,100),F(51,100)
+ y0,y1=F(14125,1000),F(14145,1000)
+ for side in range(4):
+  stack=[(0,1)];count=0;margin=B
+  while stack:
+   i,m=stack.pop()
+   a,b=(x0,x1) if side>=2 else (y0,y1)
+   l=a+(b-a)*F(i,m);u=a+(b-a)*F(i+1,m)
+   f=[x0,x1,y0,y1][side]
+   h=value(l,u,f,f)[1] if side>=2 else value(f,f,l,u)[0]
+   low=h.a if side%2 else -h.b
+   if low>0:
+    count+=1;margin=min(low,margin)
+   elif m<4096:stack.extend([(2*i,2*m),(2*i+1,2*m)])
+   else:raise ArithmeticError('Inconclusive boundary')
+  print(['Left Re negative','Right Re positive','Bottom Im negative','Top Im positive'][side],count,'leaves | margin millionths',margin*10**6//B)
+ print('Existence by opposite boundary signs. Unique in band by reflection and positive slope.')
+
+if __name__=='__main__':
+ if not __debug__:raise RuntimeError('Assertions must be enabled')
+ winner,weights=decode()
+ certify()
+ existence()
+ zero_test()
+ print('T9 | out-of-band real-signal control')
+ collision()
+ print('BOUNDED PASS | universal matching OPEN | no publication action')
+% END PYTHON
+% BEGIN LEAN
+import Std
+
+/- EZPR, V9 companion. No numerical enclosure or zeta axiom.
+   A flag includes its base once for each power dividing the index.
+   The ten equations are the exact product test at indices 2 through 11. -/
+namespace EZPR.V9
+
+def factor (on : Bool) (n : Nat) : Nat := if on then n else 1
+
+theorem exact_generator_test (a b c d e f g h i j : Bool) :
+    (factor a 2 = 2 ∧ factor b 3 = 3 ∧
+     factor a 2 ^ 2 * factor c 4 = 4 ∧ factor d 5 = 5 ∧
+     factor a 2 * factor b 3 * factor e 6 = 6 ∧ factor f 7 = 7 ∧
+     factor a 2 ^ 3 * factor c 4 * factor g 8 = 8 ∧
+     factor b 3 ^ 2 * factor h 9 = 9 ∧
+     factor a 2 * factor d 5 * factor i 10 = 10 ∧ factor j 11 = 11) ↔
+    (a = true ∧ b = true ∧ c = false ∧ d = true ∧ e = false ∧
+     f = true ∧ g = false ∧ h = false ∧ i = false ∧ j = true) := by
+  constructor
+  · rintro ⟨ha,hb,hc,hd,he,hf,hg,hh,hi,hj⟩
+    cases a <;> first | contradiction | skip
+    cases b <;> first | contradiction | skip
+    cases c <;> first | contradiction | skip
+    cases d <;> first | contradiction | skip
+    cases e <;> first | contradiction | skip
+    cases f <;> first | contradiction | skip
+    cases g <;> first | contradiction | skip
+    cases h <;> first | contradiction | skip
+    cases i <;> first | contradiction | skip
+    cases j <;> first | contradiction | decide
+  · rintro ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
+    decide
+
+-- Two distinct readings cannot have the same signal under strict separation.
+theorem match_of_separation {A B : Type} (signal : A → B)
+    (separates : ∀ x y, x ≠ y → signal x ≠ signal y)
+    (x y : A) (same : signal x = signal y) : x = y := by
+  exact Classical.byContradiction (fun h => separates x y h same)
+
+-- Exact integer-grid version. Span and readings are in the same units.
+theorem center (x span : Int) (same : x = span - x) : 2*x = span := by
+  omega
+
+-- Distances scaled by a common integer grid. The metric inequality
+-- and strict lower bound must be supplied by the caller.
+theorem nearest (gap correct rival : Int) (tri : gap ≤ correct + rival)
+    (margin : 2 * correct < gap) : correct < rival := by
+  omega
+
+-- The two signed signal enclosures at the ends of a comparison.
+theorem stable (x span u v err : Int)
+    (h₁ : span ≤ 2*x → 2*(2*x-span) ≤ 5*(u-v)) (h₂ : 2*x ≤ span → 2*(span-2*x) ≤ 5*(v-u))
+    (hu : -err ≤ u ∧ u ≤ err) (hv : -err ≤ v ∧ v ≤ err) :
+    -5*err ≤ 2*x-span ∧ 2*x-span ≤ 5*err := by
+  omega
+
+#print axioms exact_generator_test
+#print axioms match_of_separation
+#print axioms center
+#print axioms nearest
+#print axioms stable
+end EZPR.V9
+% END LEAN

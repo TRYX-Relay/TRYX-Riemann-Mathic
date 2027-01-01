@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this review revision when referring to V9."
+type: article
+title: "Euler-Zeno in Prime Relatives (EZPR) with Prime Crease"
+authors:
+  - family-names: Gattenby
+    given-names: Virgil Lee
+    orcid: "https://orcid.org/0009-0005-3096-1798"
+version: "V9"
+date-released: 2026-12-31
+url: "https://github.com/TRYX-Relay/TRYX-Riemann-Mathic/tree/main/revisions/2026-12-31-v9"
